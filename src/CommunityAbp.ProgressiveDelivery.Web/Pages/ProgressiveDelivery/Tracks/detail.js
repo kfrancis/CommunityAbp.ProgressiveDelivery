@@ -112,6 +112,47 @@ $(function () {
     });
 
     if ($('#AssignmentsTable').length) {
+        function assignmentFilter() {
+            var filter = { featureTrackId: trackId };
+            var level = $('#AssignmentLevelFilter').val();
+            if (level === 'experimental') {
+                filter.experimentalOnly = true;
+            } else if (level !== '' && level != null) {
+                filter.assignedLevel = parseInt(level, 10);
+            }
+
+            var minutes = parseInt($('#AssignmentSeenFilter').val(), 10);
+            if (minutes > 0) {
+                filter.seenSince = luxon.DateTime.now().minus({ minutes: minutes }).toISO();
+            }
+
+            filter.includeAllTenants = $('#AssignmentAllTenants').is(':checked');
+            return filter;
+        }
+
+        function levelTone(level) {
+            var official = parseInt($root.data('official-level'), 10);
+            return level > official ? 'experimental' : (level === official ? 'official' : 'muted');
+        }
+
+        function renderLevelCounts() {
+            var f = assignmentFilter();
+            assignmentService.getLevelCounts({ featureTrackId: trackId, seenSince: f.seenSince, includeAllTenants: f.includeAllTenants }).then(function (result) {
+                var $strip = $('#AssignmentLevelCounts').empty();
+                if (!result || !result.length) { return; }
+                var selected = $('#AssignmentLevelFilter').val();
+                result[0].levels.forEach(function (lvl) {
+                    var active = selected !== 'experimental' && selected !== '' && parseInt(selected, 10) === lvl.level;
+                    $strip.append(
+                        '<div class="pd-level-count' + (active ? ' pd-level-count-active' : '') + '" data-level="' + lvl.level + '">'
+                        + '<span class="pd-pill pd-pill-' + levelTone(lvl.level) + '">' + lvl.level + '</span>'
+                        + '<div class="pd-kpi-value">' + lvl.subjectCount + '</div>'
+                        + '<div class="pd-kpi-meta">' + esc(lvl.description) + '</div>'
+                        + '</div>');
+                });
+            });
+        }
+
         var assignmentsTable = $('#AssignmentsTable').DataTable(abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
             paging: true,
@@ -119,7 +160,7 @@ $(function () {
             scrollX: true,
             order: [],
             ajax: abp.libs.datatables.createAjax(assignmentService.getList, function () {
-                return { featureTrackId: trackId };
+                return assignmentFilter();
             }),
             columnDefs: [
                 {
@@ -150,6 +191,7 @@ $(function () {
                                     assignmentService.reset({ trackName: trackName, subjectType: data.record.subjectType, subjectId: data.record.subjectId, tenantId: data.record.tenantId, useCurrentTenant: !data.record.tenantId, reason: 'Reset from track detail' }).then(function () {
                                         abp.notify.info(l('SavedSuccessfully'));
                                         assignmentsTable.ajax.reload();
+                                        renderLevelCounts();
                                     });
                                 }
                             }
@@ -172,6 +214,7 @@ $(function () {
                         return '<span class="pd-pill pd-pill-' + tone + '">' + d + '</span>' + note;
                     }
                 },
+                { title: l('LastSeen'), data: 'lastSeenAt', render: function (d) { return d ? relative(d) : '<span class="text-muted">' + l('Never') + '</span>'; } },
                 { title: l('Reason'), data: 'assignmentReason', orderable: false, render: esc },
                 { title: l('TenantId'), data: 'tenantId', render: function (d) { return d ? '<span class="pd-mono small">' + esc(d) + '</span>' : '<span class="text-muted">' + l('Host') + '</span>'; } },
                 { title: l('LastModificationTime'), data: 'lastModificationTime', render: function (d, t, row) { return relative(d || row.creationTime); } }
@@ -180,7 +223,19 @@ $(function () {
 
         overrideModal.onResult(function () {
             assignmentsTable.ajax.reload();
+            renderLevelCounts();
         });
+
+        $('#AssignmentFilters').on('change', 'select, input', function () {
+            renderLevelCounts();
+            assignmentsTable.ajax.reload();
+        });
+
+        $('#AssignmentLevelCounts').on('click', '.pd-level-count', function () {
+            $('#AssignmentLevelFilter').val(String($(this).data('level'))).trigger('change');
+        });
+
+        renderLevelCounts();
 
         $('#OverrideButton').click(function (e) {
             e.preventDefault();
