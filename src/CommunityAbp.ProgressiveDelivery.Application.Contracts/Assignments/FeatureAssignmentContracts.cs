@@ -20,6 +20,9 @@ public class FeatureAssignmentDto : AuditedEntityDto<Guid>
     public int AssignedLevel { get; set; }
 
     public string? AssignmentReason { get; set; }
+
+    /// <summary>Last time the runtime resolved this assignment (throttled); null if never.</summary>
+    public DateTime? LastSeenAt { get; set; }
 }
 
 public class GetFeatureAssignmentsInput : PagedAndSortedResultRequestDto
@@ -31,6 +34,65 @@ public class GetFeatureAssignmentsInput : PagedAndSortedResultRequestDto
 
     [StringLength(ProgressiveDeliveryConsts.MaxSubjectIdLength)]
     public string? SubjectId { get; set; }
+
+    /// <summary>Exact assigned level.</summary>
+    [Range(0, int.MaxValue)]
+    public int? AssignedLevel { get; set; }
+
+    /// <summary>Only assignments above the track's official level. Requires <see cref="FeatureTrackId"/>.</summary>
+    public bool ExperimentalOnly { get; set; }
+
+    /// <summary>Only assignments seen at or after this instant.</summary>
+    public DateTime? SeenSince { get; set; }
+
+    /// <summary>Host callers only: include every tenant's assignments. Ignored for tenant callers.</summary>
+    public bool IncludeAllTenants { get; set; }
+}
+
+public class GetFeatureAssignmentLevelCountsInput
+{
+    /// <summary>Limit to one track; omit for every track.</summary>
+    public Guid? FeatureTrackId { get; set; }
+
+    [StringLength(ProgressiveDeliveryConsts.MaxSubjectTypeLength)]
+    public string? SubjectType { get; set; }
+
+    public DateTime? SeenSince { get; set; }
+
+    public bool IncludeAllTenants { get; set; }
+}
+
+public class FeatureTrackAssignmentCountsDto
+{
+    public Guid FeatureTrackId { get; set; }
+
+    public string TrackName { get; set; } = default!;
+
+    public string? TrackDisplayName { get; set; }
+
+    public int OfficialLevel { get; set; }
+
+    public int HighestAvailableLevel { get; set; }
+
+    /// <summary>Subjects with any assignment on this track (after filters).</summary>
+    public long TotalSubjects { get; set; }
+
+    /// <summary>Subjects assigned above the official level (after filters).</summary>
+    public long ExperimentalSubjects { get; set; }
+
+    /// <summary>One entry per level 0..HighestAvailableLevel, zero counts included.</summary>
+    public List<FeatureAssignmentLevelCountDto> Levels { get; set; } = [];
+}
+
+public class FeatureAssignmentLevelCountDto
+{
+    public int Level { get; set; }
+
+    public string? Description { get; set; }
+
+    public bool IsExperimental { get; set; }
+
+    public long SubjectCount { get; set; }
 }
 
 public class SubjectRefDto
@@ -77,11 +139,13 @@ public class ResetFeatureAssignmentDto : SubjectRefDto
 
 /// <summary>
 /// Sticky assignment listing and overrides. Listing requires <c>ProgressiveDelivery.Assignments.View</c>;
-/// override/reset require <c>ProgressiveDelivery.Assignments.Override</c>.
+/// override/reset require <c>ProgressiveDelivery.Assignments.Override</c>; level counts require <c>Assignments.View</c>.
 /// </summary>
 public interface IFeatureAssignmentAppService : IApplicationService
 {
     Task<PagedResultDto<FeatureAssignmentDto>> GetListAsync(GetFeatureAssignmentsInput input);
+
+    Task<List<FeatureTrackAssignmentCountsDto>> GetLevelCountsAsync(GetFeatureAssignmentLevelCountsInput input);
 
     Task<FeatureAssignmentDto> OverrideAsync(OverrideFeatureAssignmentDto input);
 
