@@ -21,9 +21,7 @@ public abstract class ProgressiveDeliveryAppServiceBase : ApplicationService
     /// </summary>
     protected virtual FeatureSubject ToSubject(SubjectRefDto input)
     {
-        var tenantId = CurrentTenant.Id is { } currentTenantId
-            ? currentTenantId
-            : input.UseCurrentTenant ? null : input.TenantId;
+        var tenantId = CurrentTenant.Id is { } currentTenantId ? currentTenantId : input.UseCurrentTenant ? null : input.TenantId;
 
         return new FeatureSubject(input.SubjectType, input.SubjectId, tenantId);
     }

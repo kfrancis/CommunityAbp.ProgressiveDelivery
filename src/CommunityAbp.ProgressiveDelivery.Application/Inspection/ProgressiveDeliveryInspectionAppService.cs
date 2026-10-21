@@ -25,9 +25,7 @@ public class ProgressiveDeliveryInspectionAppService : ProgressiveDeliveryAppSer
     {
         var subject = ToSubject(input);
         var resolution = await _resolver.ResolveForSubjectAsync(input.TrackName, subject, ReadOnlyResolution);
-        var displayName = resolution.TrackExists
-            ? (await _trackRepository.FindAsync(resolution.TrackId!.Value, includeDetails: false))?.DisplayName
-            : null;
+        var displayName = resolution.TrackExists ? (await _trackRepository.FindAsync(resolution.TrackId!.Value, includeDetails: false))?.DisplayName : null;
 
         return ToDto(resolution, subject, displayName);
     }
@@ -68,14 +66,15 @@ public class ProgressiveDeliveryInspectionAppService : ProgressiveDeliveryAppSer
                 .Select(c => new FeatureLevelConstraintDto { MaxLevel = c.MaxLevel, Source = c.Source, Reason = c.Reason })
                 .ToList(),
             Differences = resolution.GetDifferencesFromOfficial()
-                .Select(l => new FeatureLevelDifferenceDto
-                {
-                    Level = l.Level,
-                    Description = l.Description,
-                    SupportDescription = l.SupportDescription,
-                    IsPerformanceSensitive = l.IsPerformanceSensitive,
-                    FallbackPolicy = l.FallbackPolicy
-                })
+                .Select(l =>
+                        new FeatureLevelDifferenceDto
+                        {
+                            Level = l.Level,
+                            Description = l.Description,
+                            SupportDescription = l.SupportDescription,
+                            IsPerformanceSensitive = l.IsPerformanceSensitive,
+                            FallbackPolicy = l.FallbackPolicy
+                        })
                 .ToList()
         };
     }

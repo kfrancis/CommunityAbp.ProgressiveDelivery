@@ -99,14 +99,17 @@ public class IndexModel : ProgressiveDeliveryPageModel
 
         if (!string.IsNullOrWhiteSpace(TrackName))
         {
-            Results = [await _inspectionAppService.InspectAsync(new InspectSubjectInput
-            {
-                TrackName = TrackName.Trim(),
-                SubjectType = subject.SubjectType,
-                SubjectId = subject.SubjectId,
-                UseCurrentTenant = subject.UseCurrentTenant,
-                TenantId = subject.TenantId
-            })];
+            Results =
+            [
+                await _inspectionAppService.InspectAsync(new InspectSubjectInput
+                {
+                    TrackName = TrackName.Trim(),
+                    SubjectType = subject.SubjectType,
+                    SubjectId = subject.SubjectId,
+                    UseCurrentTenant = subject.UseCurrentTenant,
+                    TenantId = subject.TenantId
+                })
+            ];
         }
         else
         {

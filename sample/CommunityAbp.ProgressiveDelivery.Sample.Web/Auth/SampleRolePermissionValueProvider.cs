@@ -21,8 +21,7 @@ public class SampleRolePermissionValueProvider : PermissionValueProvider
         ProgressiveDeliveryPermissions.Telemetry
     ];
 
-    public SampleRolePermissionValueProvider(IPermissionStore permissionStore)
-        : base(permissionStore)
+    public SampleRolePermissionValueProvider(IPermissionStore permissionStore) : base(permissionStore)
     {
     }
 

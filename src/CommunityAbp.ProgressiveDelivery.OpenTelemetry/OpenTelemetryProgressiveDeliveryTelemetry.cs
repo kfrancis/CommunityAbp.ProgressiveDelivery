@@ -25,8 +25,7 @@ public sealed class OpenTelemetryProgressiveDeliveryTelemetry : IProgressiveDeli
 
     public void RecordTransition(FeatureTransitionTelemetry transition)
     {
-        var tags = new TagList
-        {
+        var tags = new TagList {
             { ProgressiveDeliveryTagNames.Track, transition.TrackName },
             { ProgressiveDeliveryTagNames.TransitionType, transition.TransitionType.ToString() },
             { ProgressiveDeliveryTagNames.FromLevel, transition.FromLevel },
@@ -115,8 +114,7 @@ public sealed class OpenTelemetryProgressiveDeliveryTelemetry : IProgressiveDeli
             {
                 if (_options.RecordExceptions)
                 {
-                    _activity.AddException(exception, new TagList
-                    {
+                    _activity.AddException(exception, new TagList {
                         { ProgressiveDeliveryTagNames.Level, level },
                         { ProgressiveDeliveryTagNames.Fallback, willFallBack }
                     });
@@ -134,8 +132,7 @@ public sealed class OpenTelemetryProgressiveDeliveryTelemetry : IProgressiveDeli
         public void FellBack(int fromLevel, int toLevel)
         {
             _fellBack = true;
-            var tags = new TagList
-            {
+            var tags = new TagList {
                 { ProgressiveDeliveryTagNames.Track, _context.TrackName },
                 { ProgressiveDeliveryTagNames.FromLevel, fromLevel },
                 { ProgressiveDeliveryTagNames.ToLevel, toLevel },
@@ -165,8 +162,7 @@ public sealed class OpenTelemetryProgressiveDeliveryTelemetry : IProgressiveDeli
 
         private TagList BaseTags(int level)
         {
-            return new TagList
-            {
+            return new TagList {
                 { ProgressiveDeliveryTagNames.Track, _context.TrackName },
                 { ProgressiveDeliveryTagNames.Level, level },
                 { ProgressiveDeliveryTagNames.OfficialLevel, _context.Resolution.OfficialLevel },

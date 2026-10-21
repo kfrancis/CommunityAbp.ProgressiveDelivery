@@ -1,5 +1,5 @@
-using Localization.Resources.AbpUi;
 using CommunityAbp.ProgressiveDelivery.Localization;
+using Localization.Resources.AbpUi;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.AspNetCore.Mvc;
 using Volo.Abp.AspNetCore.Mvc.Localization;
@@ -8,9 +8,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryApplicationContractsModule),
-    typeof(AbpAspNetCoreMvcModule))]
+[DependsOn(typeof(ProgressiveDeliveryApplicationContractsModule), typeof(AbpAspNetCoreMvcModule))]
 public class ProgressiveDeliveryHttpApiModule : AbpModule
 {
     public override void PreConfigureServices(ServiceConfigurationContext context)

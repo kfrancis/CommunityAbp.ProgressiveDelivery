@@ -4,9 +4,9 @@ using CommunityAbp.ProgressiveDelivery.Execution;
 using CommunityAbp.ProgressiveDelivery.Rollouts;
 using CommunityAbp.ProgressiveDelivery.Subjects;
 using CommunityAbp.ProgressiveDelivery.Tracks;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.MultiTenancy;
 using Volo.Abp.Timing;
@@ -188,8 +188,8 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
         var reached = official;
 
         foreach (var rollout in definition.Rollouts
-                     .Where(r => r.Status == FeatureRolloutStatus.Active && r.TargetLevel > official && r.TargetLevel <= highest)
-                     .OrderBy(r => r.TargetLevel))
+            .Where(r => r.Status == FeatureRolloutStatus.Active && r.TargetLevel > official && r.TargetLevel <= highest)
+            .OrderBy(r => r.TargetLevel))
         {
             if (!rollout.AllowSkippingIntermediateLevels && rollout.TargetLevel != reached + 1)
             {

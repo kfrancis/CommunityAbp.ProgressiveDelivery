@@ -36,18 +36,17 @@ public class OpenIddictClientSubjectLookupProvider : IFeatureSubjectLookupProvid
         filter = filter?.Trim();
         return applications
             .Where(a => !string.IsNullOrWhiteSpace(a.ClientId))
-            .Where(a => string.IsNullOrEmpty(filter)
-                || a.ClientId!.Contains(filter, StringComparison.OrdinalIgnoreCase)
-                || a.DisplayName?.Contains(filter, StringComparison.OrdinalIgnoreCase) == true)
+            .Where(a =>
+                    string.IsNullOrEmpty(filter)
+                    || a.ClientId!.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                    || a.DisplayName?.Contains(filter, StringComparison.OrdinalIgnoreCase) == true)
             .Take(maxResultCount)
             .Select(ToItem)
             .ToList();
     }
 
     public virtual async Task<FeatureSubjectLookupItem?> FindAsync(string subjectId, CancellationToken cancellationToken = default)
-        => await _applicationRepository.FindByClientIdAsync(subjectId, cancellationToken) is { ClientId: not null } application
-            ? ToItem(application)
-            : null;
+        => await _applicationRepository.FindByClientIdAsync(subjectId, cancellationToken) is { ClientId: not null } application ? ToItem(application) : null;
 
     protected virtual FeatureSubjectLookupItem ToItem(OpenIddictApplication application)
     {

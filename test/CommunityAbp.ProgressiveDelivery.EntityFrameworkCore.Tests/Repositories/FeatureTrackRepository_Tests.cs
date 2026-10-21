@@ -1,9 +1,9 @@
 using CommunityAbp.ProgressiveDelivery.Assignments;
-using TUnit.Core;
 using CommunityAbp.ProgressiveDelivery.Subjects;
 using CommunityAbp.ProgressiveDelivery.Tracks;
 using CommunityAbp.ProgressiveDelivery.Transitions;
 using Microsoft.EntityFrameworkCore;
+using TUnit.Core;
 using Volo.Abp.MultiTenancy;
 
 namespace CommunityAbp.ProgressiveDelivery.EntityFrameworkCore.Repositories;
@@ -41,7 +41,7 @@ public class FeatureTrackRepository_Tests : ProgressiveDeliveryEntityFrameworkCo
         var repository = GetRequiredService<IFeatureTrackRepository>();
 
         var (count, items) = await WithUnitOfWorkAsync(async () =>
-            (await repository.GetCountAsync("Test."), await repository.GetListAsync("Test.", maxResultCount: 2)));
+                (await repository.GetCountAsync("Test."), await repository.GetListAsync("Test.", maxResultCount: 2)));
 
         count.ShouldBe(3);
         items.Count.ShouldBe(2);
@@ -59,8 +59,9 @@ public class FeatureTrackRepository_Tests : ProgressiveDeliveryEntityFrameworkCo
 
         await WithUnitOfWorkAsync(() => assignments.InsertAsync(new FeatureAssignment(Guid.NewGuid(), trackId, subject, 2), autoSave: true));
 
-        await Should.ThrowAsync<DbUpdateException>(() => WithUnitOfWorkAsync(() =>
-            assignments.InsertAsync(new FeatureAssignment(Guid.NewGuid(), trackId, subject, 3), autoSave: true)));
+        await Should.ThrowAsync<DbUpdateException>(() =>
+                WithUnitOfWorkAsync(() =>
+                        assignments.InsertAsync(new FeatureAssignment(Guid.NewGuid(), trackId, subject, 3), autoSave: true)));
 
         // Same subject id in another tenant is a different row.
         var otherTenantSubject = FeatureSubject.User(ProgressiveDeliveryTestData.UserId, ProgressiveDeliveryTestData.TenantB);

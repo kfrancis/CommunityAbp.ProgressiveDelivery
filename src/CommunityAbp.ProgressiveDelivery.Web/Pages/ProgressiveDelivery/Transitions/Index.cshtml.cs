@@ -38,10 +38,10 @@ public class IndexModel : ProgressiveDeliveryPageModel
 
         TransitionTypeItems = [new SelectListItem(L["All"], string.Empty)];
         TransitionTypeItems.AddRange(Enum.GetValues<FeatureTransitionType>()
-            .Select(t => new SelectListItem(L["Enum:FeatureTransitionType." + t], ((int)t).ToString())));
+                .Select(t => new SelectListItem(L["Enum:FeatureTransitionType." + t], ((int)t).ToString())));
 
         SubjectTypeItems = [new SelectListItem(L["AllSubjectTypes"], string.Empty)];
         SubjectTypeItems.AddRange(new[] { FeatureSubjectTypes.User, FeatureSubjectTypes.Tenant, FeatureSubjectTypes.Client, FeatureSubjectTypes.Anonymous }
-            .Select(t => new SelectListItem(t, t)));
+                .Select(t => new SelectListItem(t, t)));
     }
 }

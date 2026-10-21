@@ -9,8 +9,7 @@ namespace CommunityAbp.ProgressiveDelivery.EntityFrameworkCore.Repositories;
 
 public class EfCoreFeatureTransitionRepository : EfCoreRepository<IProgressiveDeliveryDbContext, FeatureTransition, Guid>, IFeatureTransitionRepository
 {
-    public EfCoreFeatureTransitionRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider)
-        : base(dbContextProvider)
+    public EfCoreFeatureTransitionRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider) : base(dbContextProvider)
     {
     }
 

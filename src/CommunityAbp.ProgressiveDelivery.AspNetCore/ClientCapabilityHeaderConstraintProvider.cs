@@ -37,9 +37,7 @@ public class ClientCapabilityHeaderConstraintProvider : IFeatureLevelConstraintP
         }
 
         var max = ParseCapabilities(values.ToString(), context.TrackName);
-        return ValueTask.FromResult(max is { } level
-            ? new FeatureLevelConstraint(level, SourceName, $"Client declared maximum level {level} via {_options.CapabilityHeaderName}")
-            : null);
+        return ValueTask.FromResult(max is { } level ? new FeatureLevelConstraint(level, SourceName, $"Client declared maximum level {level} via {_options.CapabilityHeaderName}") : null);
     }
 
     /// <summary>Parses <c>*=3;Track.A=2,Track.B=1</c>; returns the lowest matching level or <c>null</c>.</summary>

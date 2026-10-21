@@ -129,12 +129,12 @@ public sealed class ProgressiveDeliveryStateMetrics : IDisposable
             foreach (var assignment in track.Assignments)
             {
                 result.Add(new Measurement<long>(
-                    assignment.Count,
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Level, assignment.Level),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.OfficialLevel, track.OfficialLevel),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Experimental, assignment.Level > track.OfficialLevel),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.SubjectType, assignment.SubjectType)));
+                        assignment.Count,
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Level, assignment.Level),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.OfficialLevel, track.OfficialLevel),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Experimental, assignment.Level > track.OfficialLevel),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.SubjectType, assignment.SubjectType)));
             }
         }
 
@@ -149,10 +149,10 @@ public sealed class ProgressiveDeliveryStateMetrics : IDisposable
             foreach (var rollout in track.Rollouts)
             {
                 result.Add(new Measurement<double>(
-                    rollout.PercentageBasisPoints / 100.0,
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Level, rollout.TargetLevel),
-                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.RolloutStatus, rollout.Status)));
+                        rollout.PercentageBasisPoints / 100.0,
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Level, rollout.TargetLevel),
+                        new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.RolloutStatus, rollout.Status)));
             }
         }
 
@@ -165,10 +165,10 @@ public sealed class ProgressiveDeliveryStateMetrics : IDisposable
         foreach (var track in EnsureFresh().Tracks)
         {
             result.Add(new Measurement<long>(
-                track.OfficialLevel,
-                new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
-                new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.TrackEnabled, track.IsEnabled),
-                new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.HighestAvailableLevel, track.HighestAvailableLevel)));
+                    track.OfficialLevel,
+                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.Track, track.Name),
+                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.TrackEnabled, track.IsEnabled),
+                    new KeyValuePair<string, object?>(ProgressiveDeliveryTagNames.HighestAvailableLevel, track.HighestAvailableLevel)));
         }
 
         return result;

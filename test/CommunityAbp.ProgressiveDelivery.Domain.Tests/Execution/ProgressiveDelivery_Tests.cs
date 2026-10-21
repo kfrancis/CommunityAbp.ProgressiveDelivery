@@ -82,10 +82,11 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
 
         using (ChangeUser(User))
         {
-            var ex = await Should.ThrowAsync<InvalidOperationException>(() => ProgressiveDelivery.ExecuteAsync(
-                Track,
-                Routes(succeedAt: [2, 1, 0], executed),
-                new ProgressiveExecutionOptions { FallbackPolicy = FallbackPolicy.None }));
+            var ex = await Should.ThrowAsync<InvalidOperationException>(() =>
+                    ProgressiveDelivery.ExecuteAsync(
+                        Track,
+                        Routes(succeedAt: [2, 1, 0], executed),
+                        new ProgressiveExecutionOptions { FallbackPolicy = FallbackPolicy.None }));
 
             ex.Data[ProgressiveDeliveryTagNames.Track].ShouldBe(Track);
             ex.Data[ProgressiveDeliveryTagNames.Level].ShouldBe(3);
@@ -107,9 +108,10 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
 
         using (ChangeUser(User))
         {
-            await Should.ThrowAsync<InvalidOperationException>(() => ProgressiveDelivery.ExecuteAsync(
-                ProgressiveDeliveryTestData.SearchTrack,
-                Routes(succeedAt: [1, 0], executed)));
+            await Should.ThrowAsync<InvalidOperationException>(() =>
+                    ProgressiveDelivery.ExecuteAsync(
+                        ProgressiveDeliveryTestData.SearchTrack,
+                        Routes(succeedAt: [1, 0], executed)));
         }
 
         executed.ShouldBe([2]);
@@ -161,10 +163,11 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
     {
         using (ChangeUser(User))
         {
-            var ex = await Should.ThrowAsync<ProgressiveRouteNotFoundException>(() => ProgressiveDelivery.ExecuteAsync(Track, new ProgressiveRoutes<int>
-            {
-                [5] = _ => Task.FromResult(5)
-            }));
+            var ex = await Should.ThrowAsync<ProgressiveRouteNotFoundException>(() =>
+                    ProgressiveDelivery.ExecuteAsync(Track, new ProgressiveRoutes<int>
+                    {
+                        [5] = _ => Task.FromResult(5)
+                    }));
 
             ex.TrackName.ShouldBe(Track);
             ex.EffectiveLevel.ShouldBe(1);
@@ -183,16 +186,17 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
 
         using (ChangeUser(User))
         {
-            await Should.ThrowAsync<OperationCanceledException>(() => ProgressiveDelivery.ExecuteAsync(Track, new ProgressiveRoutes<int>
-            {
-                [0] = _ => Task.FromResult(0),
-                [3] = ct =>
-                {
-                    cts.Cancel();
-                    ct.ThrowIfCancellationRequested();
-                    return Task.FromResult(3);
-                }
-            }, cancellationToken: cts.Token));
+            await Should.ThrowAsync<OperationCanceledException>(() =>
+                    ProgressiveDelivery.ExecuteAsync(Track, new ProgressiveRoutes<int>
+                    {
+                        [0] = _ => Task.FromResult(0),
+                        [3] = ct =>
+                        {
+                            cts.Cancel();
+                            ct.ThrowIfCancellationRequested();
+                            return Task.FromResult(3);
+                        }
+                    }, cancellationToken: cts.Token));
         }
 
         (await FindAssignmentAsync(Track, subject))!.AssignedLevel.ShouldBe(3);
@@ -205,10 +209,11 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
         // No current user: effective = official (1). Even with SafeRead forced, nothing below official is tried.
         var executed = new List<int>();
 
-        await Should.ThrowAsync<InvalidOperationException>(() => ProgressiveDelivery.ExecuteAsync(
-            Track,
-            Routes(succeedAt: [0], executed),
-            new ProgressiveExecutionOptions { FallbackPolicy = FallbackPolicy.SafeRead }));
+        await Should.ThrowAsync<InvalidOperationException>(() =>
+                ProgressiveDelivery.ExecuteAsync(
+                    Track,
+                    Routes(succeedAt: [0], executed),
+                    new ProgressiveExecutionOptions { FallbackPolicy = FallbackPolicy.SafeRead }));
 
         executed.ShouldBe([1]);
         Telemetry.Fallbacks.ShouldBeEmpty();
@@ -275,8 +280,9 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
 
         using (ChangeUser(User))
         {
-            await Should.ThrowAsync<InvalidOperationException>(() => WithUnitOfWorkAsync(() =>
-                ProgressiveDelivery.ExecuteAsync(ProgressiveDeliveryTestData.SearchTrack, Routes(succeedAt: [1, 0]))));
+            await Should.ThrowAsync<InvalidOperationException>(() =>
+                    WithUnitOfWorkAsync(() =>
+                            ProgressiveDelivery.ExecuteAsync(ProgressiveDeliveryTestData.SearchTrack, Routes(succeedAt: [1, 0]))));
         }
 
         await DeferredWrites.WaitForIdleAsync();
@@ -294,9 +300,7 @@ public class ProgressiveDelivery_Tests : ProgressiveDeliveryDomainTestBase
             routes[level] = _ =>
             {
                 executed?.Add(captured);
-                return succeedAt.Contains(captured)
-                    ? Task.FromResult(captured)
-                    : throw new InvalidOperationException($"Level {captured} failed");
+                return succeedAt.Contains(captured) ? Task.FromResult(captured) : throw new InvalidOperationException($"Level {captured} failed");
             };
         }
 

@@ -13,8 +13,7 @@ namespace CommunityAbp.ProgressiveDelivery;
 public sealed class TestAuthenticationHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,
-    UrlEncoder encoder)
-    : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
+    UrlEncoder encoder) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
     public const string SchemeName = "Test";
     public const string UserHeader = "X-Test-User";
@@ -22,9 +21,7 @@ public sealed class TestAuthenticationHandler(
 
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        var userId = Request.Headers.TryGetValue(UserHeader, out var user) && Guid.TryParse(user, out var parsedUser)
-            ? parsedUser
-            : ProgressiveDeliveryTestData.UserId;
+        var userId = Request.Headers.TryGetValue(UserHeader, out var user) && Guid.TryParse(user, out var parsedUser) ? parsedUser : ProgressiveDeliveryTestData.UserId;
 
         var claims = new List<Claim>
         {

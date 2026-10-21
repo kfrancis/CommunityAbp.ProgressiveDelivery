@@ -40,8 +40,7 @@ public class FeatureTrack : AuditedAggregateRoot<Guid>
     {
     }
 
-    public FeatureTrack(Guid id, string name, string? displayName = null, string? description = null, bool isEnabled = true)
-        : base(id)
+    public FeatureTrack(Guid id, string name, string? displayName = null, string? description = null, bool isEnabled = true) : base(id)
     {
         SetName(name);
         SetDisplayName(displayName);
@@ -93,7 +92,7 @@ public class FeatureTrack : AuditedAggregateRoot<Guid>
     public FeatureLevel GetLevel(int level)
     {
         return FindLevel(level)
-            ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.LevelNotFound).WithData("Level", level);
+        ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.LevelNotFound).WithData("Level", level);
     }
 
     /// <summary>
@@ -153,7 +152,7 @@ public class FeatureTrack : AuditedAggregateRoot<Guid>
     public FeatureRollout GetRollout(int targetLevel)
     {
         return FindRollout(targetLevel)
-            ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.RolloutNotFound).WithData("Level", targetLevel);
+        ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.RolloutNotFound).WithData("Level", targetLevel);
     }
 
     public FeatureRollout StartRollout(Guid id, int targetLevel, int percentageBasisPoints, bool allowSkippingIntermediateLevels = false)

@@ -8,9 +8,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule),
-    typeof(ProgressiveDeliveryOpenTelemetryModule))]
+[DependsOn(typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule), typeof(ProgressiveDeliveryOpenTelemetryModule))]
 public class ProgressiveDeliveryDomainTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

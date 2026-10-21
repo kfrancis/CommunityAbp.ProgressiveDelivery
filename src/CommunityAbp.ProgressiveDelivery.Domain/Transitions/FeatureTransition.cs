@@ -56,8 +56,7 @@ public class FeatureTransition : CreationAuditedAggregateRoot<Guid>, IMultiTenan
         string? reason = null,
         string? correlationId = null,
         string? traceId = null,
-        string? metadata = null)
-        : base(id)
+        string? metadata = null) : base(id)
     {
         FeatureTrackId = featureTrackId;
         TrackName = Check.NotNullOrWhiteSpace(trackName, nameof(trackName), ProgressiveDeliveryConsts.MaxTrackNameLength);

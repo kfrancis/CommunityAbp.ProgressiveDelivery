@@ -4,9 +4,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryApplicationContractsModule),
-    typeof(AbpHttpClientModule))]
+[DependsOn(typeof(ProgressiveDeliveryApplicationContractsModule), typeof(AbpHttpClientModule))]
 public class ProgressiveDeliveryHttpApiClientModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

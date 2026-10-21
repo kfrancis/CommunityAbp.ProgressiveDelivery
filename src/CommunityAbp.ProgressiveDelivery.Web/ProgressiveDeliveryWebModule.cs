@@ -15,9 +15,7 @@ namespace CommunityAbp.ProgressiveDelivery.Web;
 /// MVC / Razor Pages UI. Depends only on the application contracts, so it works in monolith and tiered
 /// deployments alike (pair with <c>ProgressiveDeliveryHttpApiClientModule</c> in the tiered case).
 /// </summary>
-[DependsOn(
-    typeof(ProgressiveDeliveryApplicationContractsModule),
-    typeof(AbpAspNetCoreMvcUiThemeSharedModule))]
+[DependsOn(typeof(ProgressiveDeliveryApplicationContractsModule), typeof(AbpAspNetCoreMvcUiThemeSharedModule))]
 public class ProgressiveDeliveryWebModule : AbpModule
 {
     public override void PreConfigureServices(ServiceConfigurationContext context)

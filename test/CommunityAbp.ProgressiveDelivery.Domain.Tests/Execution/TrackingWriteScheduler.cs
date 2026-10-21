@@ -22,8 +22,7 @@ public sealed class TrackingWriteScheduler : ProgressiveDeliveryWriteScheduler
         IServiceScopeFactory scopeFactory,
         ICurrentPrincipalAccessor principalAccessor,
         ICorrelationIdProvider correlationIdProvider,
-        ILogger<ProgressiveDeliveryWriteScheduler> logger)
-        : base(unitOfWorkManager, scopeFactory, principalAccessor, correlationIdProvider, logger)
+        ILogger<ProgressiveDeliveryWriteScheduler> logger) : base(unitOfWorkManager, scopeFactory, principalAccessor, correlationIdProvider, logger)
     {
         _tracker = tracker;
     }

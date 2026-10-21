@@ -8,8 +8,7 @@ namespace CommunityAbp.ProgressiveDelivery.EntityFrameworkCore.Repositories;
 
 public class EfCoreFeatureTrackRepository : EfCoreRepository<IProgressiveDeliveryDbContext, FeatureTrack, Guid>, IFeatureTrackRepository
 {
-    public EfCoreFeatureTrackRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider)
-        : base(dbContextProvider)
+    public EfCoreFeatureTrackRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider) : base(dbContextProvider)
     {
     }
 

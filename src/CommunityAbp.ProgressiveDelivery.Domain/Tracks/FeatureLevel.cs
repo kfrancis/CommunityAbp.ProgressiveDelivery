@@ -36,8 +36,7 @@ public class FeatureLevel : Entity<Guid>
         string? description,
         string? supportDescription,
         bool isPerformanceSensitive,
-        FallbackPolicy fallbackPolicy)
-        : base(id)
+        FallbackPolicy fallbackPolicy) : base(id)
     {
         Check.Range(level, nameof(level), 0);
 

@@ -1,5 +1,5 @@
-using CommunityAbp.ProgressiveDelivery.EntityFrameworkCore;
 using CommunityAbp.ProgressiveDelivery;
+using CommunityAbp.ProgressiveDelivery.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,13 +11,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery.Web;
 
-[DependsOn(
-    typeof(AbpAspNetCoreTestBaseModule),
-    typeof(AbpAspNetCoreMvcUiBasicThemeModule),
-    typeof(ProgressiveDeliveryWebModule),
-    typeof(ProgressiveDeliveryHttpApiModule),
-    typeof(ProgressiveDeliveryApplicationModule),
-    typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
+[DependsOn(typeof(AbpAspNetCoreTestBaseModule), typeof(AbpAspNetCoreMvcUiBasicThemeModule), typeof(ProgressiveDeliveryWebModule), typeof(ProgressiveDeliveryHttpApiModule), typeof(ProgressiveDeliveryApplicationModule), typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
 public class ProgressiveDeliveryWebTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

@@ -34,8 +34,7 @@ public class FeatureAssignment : AuditedAggregateRoot<Guid>, IMultiTenant
     {
     }
 
-    public FeatureAssignment(Guid id, Guid featureTrackId, FeatureSubject subject, int assignedLevel, string? assignmentReason = null)
-        : base(id)
+    public FeatureAssignment(Guid id, Guid featureTrackId, FeatureSubject subject, int assignedLevel, string? assignmentReason = null) : base(id)
     {
         ArgumentNullException.ThrowIfNull(subject);
 

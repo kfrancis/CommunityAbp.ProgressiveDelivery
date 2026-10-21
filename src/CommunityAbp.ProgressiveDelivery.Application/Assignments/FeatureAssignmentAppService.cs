@@ -43,9 +43,7 @@ public class FeatureAssignmentAppService : ProgressiveDeliveryAppServiceBase, IF
     {
         var includeAll = input.IncludeAllTenants && CurrentTenant.Id is null;
 
-        List<FeatureTrack> tracks = input.FeatureTrackId is { } trackId
-            ? [await _trackRepository.GetAsync(trackId, includeDetails: true)]
-            : await _trackRepository.GetListAsync(sorting: nameof(FeatureTrack.Name), includeDetails: true);
+        List<FeatureTrack> tracks = input.FeatureTrackId is { } trackId ? [await _trackRepository.GetAsync(trackId, includeDetails: true)] : await _trackRepository.GetListAsync(sorting: nameof(FeatureTrack.Name), includeDetails: true);
 
         var counts = await _assignmentRepository.GetLevelCountsAsync(new FeatureAssignmentFilter
         {

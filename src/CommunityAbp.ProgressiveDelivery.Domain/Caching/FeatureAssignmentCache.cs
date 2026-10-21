@@ -78,14 +78,13 @@ public class FeatureAssignmentCache : IFeatureAssignmentCache, ITransientDepende
                 async () =>
                 {
                     var assignment = await _assignmentRepository.FindAsync(featureTrackId, subject.Type, subject.Id, cancellationToken);
-                    return assignment is null
-                        ? new FeatureAssignmentCacheItem()
-                        : new FeatureAssignmentCacheItem { Level = assignment.AssignedLevel, Reason = assignment.AssignmentReason, LastSeenAt = assignment.LastSeenAt };
+                    return assignment is null ? new FeatureAssignmentCacheItem() : new FeatureAssignmentCacheItem { Level = assignment.AssignedLevel, Reason = assignment.AssignmentReason, LastSeenAt = assignment.LastSeenAt };
                 },
-                () => new DistributedCacheEntryOptions
-                {
-                    AbsoluteExpirationRelativeToNow = _options.AssignmentCacheDuration
-                },
+                () =>
+                    new DistributedCacheEntryOptions
+                    {
+                        AbsoluteExpirationRelativeToNow = _options.AssignmentCacheDuration
+                    },
                 token: cancellationToken) ?? FeatureAssignmentCacheItem.None;
         }
     }

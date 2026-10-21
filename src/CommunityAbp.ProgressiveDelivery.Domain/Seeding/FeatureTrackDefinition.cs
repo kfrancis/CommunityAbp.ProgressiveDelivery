@@ -56,8 +56,7 @@ public sealed record FeatureLevelDefinition(
 
 public sealed class FeatureTrackDefinitionCollection : KeyedCollection<string, FeatureTrackDefinition>
 {
-    public FeatureTrackDefinitionCollection()
-        : base(StringComparer.OrdinalIgnoreCase)
+    public FeatureTrackDefinitionCollection() : base(StringComparer.OrdinalIgnoreCase)
     {
     }
 

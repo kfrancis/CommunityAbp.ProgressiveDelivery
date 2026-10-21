@@ -21,8 +21,7 @@ public class ProgressiveDeliveryDbContext : AbpDbContext<ProgressiveDeliveryDbCo
 
     public DbSet<FeatureTransition> FeatureTransitions { get; set; } = default!;
 
-    public ProgressiveDeliveryDbContext(DbContextOptions<ProgressiveDeliveryDbContext> options)
-        : base(options)
+    public ProgressiveDeliveryDbContext(DbContextOptions<ProgressiveDeliveryDbContext> options) : base(options)
     {
     }
 

@@ -47,12 +47,12 @@ public class ProgressiveDeliveryStateSnapshotProvider : IProgressiveDeliveryStat
                     : [];
 
                 list.Add(new TrackStateSnapshot(
-                    track.Name,
-                    track.OfficialLevel,
-                    track.HighestAvailableLevel,
-                    track.IsEnabled,
-                    track.Rollouts.Select(r => new RolloutStateSnapshot(r.TargetLevel, r.PercentageBasisPoints, r.Status.ToString())).ToList(),
-                    assignments));
+                        track.Name,
+                        track.OfficialLevel,
+                        track.HighestAvailableLevel,
+                        track.IsEnabled,
+                        track.Rollouts.Select(r => new RolloutStateSnapshot(r.TargetLevel, r.PercentageBasisPoints, r.Status.ToString())).ToList(),
+                        assignments));
             }
 
             await uow.CompleteAsync(cancellationToken);

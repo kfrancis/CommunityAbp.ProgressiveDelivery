@@ -44,12 +44,7 @@ public sealed class FeatureAssignmentChangedEto
 /// Invalidates the track definition cache on any local entity change of a track or its children,
 /// and on the distributed change event (covers other instances that use a non-shared cache).
 /// </summary>
-public class FeatureTrackCacheInvalidator :
-    ILocalEventHandler<EntityChangedEventData<FeatureTrack>>,
-    ILocalEventHandler<EntityChangedEventData<FeatureLevel>>,
-    ILocalEventHandler<EntityChangedEventData<FeatureRollout>>,
-    IDistributedEventHandler<FeatureTrackChangedEto>,
-    ITransientDependency
+public class FeatureTrackCacheInvalidator : ILocalEventHandler<EntityChangedEventData<FeatureTrack>>, ILocalEventHandler<EntityChangedEventData<FeatureLevel>>, ILocalEventHandler<EntityChangedEventData<FeatureRollout>>, IDistributedEventHandler<FeatureTrackChangedEto>, ITransientDependency
 {
     private readonly IFeatureTrackDefinitionCache _cache;
     private readonly IFeatureTrackRepository _trackRepository;
@@ -85,10 +80,7 @@ public class FeatureTrackCacheInvalidator :
 /// <summary>
 /// Invalidates the assignment cache on local entity changes and on the distributed change event.
 /// </summary>
-public class FeatureAssignmentCacheInvalidator :
-    ILocalEventHandler<EntityChangedEventData<FeatureAssignment>>,
-    IDistributedEventHandler<FeatureAssignmentChangedEto>,
-    ITransientDependency
+public class FeatureAssignmentCacheInvalidator : ILocalEventHandler<EntityChangedEventData<FeatureAssignment>>, IDistributedEventHandler<FeatureAssignmentChangedEto>, ITransientDependency
 {
     private readonly IFeatureAssignmentCache _cache;
 

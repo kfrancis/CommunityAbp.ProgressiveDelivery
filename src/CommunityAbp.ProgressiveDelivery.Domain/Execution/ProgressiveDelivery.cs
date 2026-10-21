@@ -3,9 +3,9 @@ using CommunityAbp.ProgressiveDelivery.Assignments;
 using CommunityAbp.ProgressiveDelivery.Resolution;
 using CommunityAbp.ProgressiveDelivery.Telemetry;
 using CommunityAbp.ProgressiveDelivery.Tracks;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp;
 using Volo.Abp.DependencyInjection;
 
@@ -66,12 +66,10 @@ public class ProgressiveDelivery : IProgressiveDelivery, ITransientDependency
         }
 
         var resolutionOptions = new FeatureLevelResolutionOptions { MaxLevel = options.MaxLevel, MaxLevelSource = "execution-options" };
-        var resolution = options.Subject is null
-            ? await _resolver.ResolveAsync(trackName, resolutionOptions, cancellationToken)
-            : await _resolver.ResolveForSubjectAsync(trackName, options.Subject, resolutionOptions, cancellationToken);
+        var resolution = options.Subject is null ? await _resolver.ResolveAsync(trackName, resolutionOptions, cancellationToken) : await _resolver.ResolveForSubjectAsync(trackName, options.Subject, resolutionOptions, cancellationToken);
 
         var routeLevel = SelectRoute(routeLevels, resolution.EffectiveLevel)
-            ?? throw new ProgressiveRouteNotFoundException(trackName, resolution.EffectiveLevel, routeLevels);
+        ?? throw new ProgressiveRouteNotFoundException(trackName, resolution.EffectiveLevel, routeLevels);
 
         // Fallback never goes below the official level, unless a constraint already placed the subject below it.
         var floor = Math.Min(resolution.OfficialLevel, resolution.EffectiveLevel);

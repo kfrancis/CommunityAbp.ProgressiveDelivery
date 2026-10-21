@@ -37,7 +37,5 @@ public class FakeExternalUserLookupServiceProvider : IExternalUserLookupServiceP
     private IEnumerable<UserData> InTenant() => Users.Where(u => u.TenantId == _currentTenant.Id);
 
     private IEnumerable<UserData> Filter(string? filter)
-        => string.IsNullOrWhiteSpace(filter)
-            ? InTenant()
-            : InTenant().Where(u => new[] { u.UserName, u.Email, u.Name, u.Surname }.Any(v => v?.Contains(filter, StringComparison.OrdinalIgnoreCase) == true));
+        => string.IsNullOrWhiteSpace(filter) ? InTenant() : InTenant().Where(u => new[] { u.UserName, u.Email, u.Name, u.Surname }.Any(v => v?.Contains(filter, StringComparison.OrdinalIgnoreCase) == true));
 }

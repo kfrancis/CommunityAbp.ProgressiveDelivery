@@ -26,17 +26,15 @@ public class TenantFeatureSubjectLookupProvider : IFeatureSubjectLookupProvider,
 
     public virtual async Task<IReadOnlyList<FeatureSubjectLookupItem>> SearchAsync(string? filter, int maxResultCount, CancellationToken cancellationToken = default)
     {
-        IEnumerable<TenantConfiguration> tenants = _currentTenant.Id is { } ownTenantId
-            ? await _tenantStore.FindAsync(ownTenantId) is { } own ? [own] : []
-            : await _tenantStore.GetListAsync();
+        IEnumerable<TenantConfiguration> tenants = _currentTenant.Id is { } ownTenantId ? await _tenantStore.FindAsync(ownTenantId) is { } own ? [own] : [] : await _tenantStore.GetListAsync();
 
         filter = filter?.Trim();
         if (!string.IsNullOrEmpty(filter))
         {
             tenants = tenants.Where(t =>
-                t.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
-                || t.Id.ToString("D").StartsWith(filter, StringComparison.OrdinalIgnoreCase)
-                || (Guid.TryParse(filter, out var id) && t.Id == id));
+                    t.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                    || t.Id.ToString("D").StartsWith(filter, StringComparison.OrdinalIgnoreCase)
+                    || (Guid.TryParse(filter, out var id) && t.Id == id));
         }
 
         return tenants

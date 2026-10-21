@@ -33,7 +33,5 @@ public class SampleUserLookupServiceProvider : IExternalUserLookupServiceProvide
         => Task.FromResult((long)Filter(filter).Count());
 
     private static IEnumerable<UserData> Filter(string? filter)
-        => string.IsNullOrWhiteSpace(filter)
-            ? Users
-            : Users.Where(u => new[] { u.UserName, u.Email, u.Name, u.Surname }.Any(v => v?.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase) == true));
+        => string.IsNullOrWhiteSpace(filter) ? Users : Users.Where(u => new[] { u.UserName, u.Email, u.Name, u.Surname }.Any(v => v?.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase) == true));
 }

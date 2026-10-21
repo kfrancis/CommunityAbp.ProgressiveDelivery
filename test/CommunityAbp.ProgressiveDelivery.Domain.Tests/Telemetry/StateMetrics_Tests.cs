@@ -67,31 +67,31 @@ public class StateMetrics_Tests : ProgressiveDeliveryDomainTestBase
         var measurements = Collect(metrics);
 
         measurements.ShouldContain(m =>
-            m.Instrument == ProgressiveDeliveryInstrumentation.AssignmentSubjectsGaugeName
-            && (long)m.Value == 1
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
-            && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 3
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.SubjectType] == FeatureSubjectTypes.User
-            && (bool)m.Tags[ProgressiveDeliveryTagNames.Experimental]!);
+                m.Instrument == ProgressiveDeliveryInstrumentation.AssignmentSubjectsGaugeName
+                && (long)m.Value == 1
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
+                && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 3
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.SubjectType] == FeatureSubjectTypes.User
+                && (bool)m.Tags[ProgressiveDeliveryTagNames.Experimental]!);
 
         // The tenant-A row only shows up if the snapshot crosses tenants.
         measurements.ShouldContain(m =>
-            m.Instrument == ProgressiveDeliveryInstrumentation.AssignmentSubjectsGaugeName
-            && (long)m.Value == 1
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
-            && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 2);
+                m.Instrument == ProgressiveDeliveryInstrumentation.AssignmentSubjectsGaugeName
+                && (long)m.Value == 1
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
+                && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 2);
 
         measurements.ShouldContain(m =>
-            m.Instrument == ProgressiveDeliveryInstrumentation.RolloutPercentageGaugeName
-            && (double)m.Value == 25.0
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
-            && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 2
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.RolloutStatus] == "Active");
+                m.Instrument == ProgressiveDeliveryInstrumentation.RolloutPercentageGaugeName
+                && (double)m.Value == 25.0
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track
+                && (int)m.Tags[ProgressiveDeliveryTagNames.Level]! == 2
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.RolloutStatus] == "Active");
 
         measurements.ShouldContain(m =>
-            m.Instrument == ProgressiveDeliveryInstrumentation.OfficialLevelGaugeName
-            && (long)m.Value == 1
-            && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track);
+                m.Instrument == ProgressiveDeliveryInstrumentation.OfficialLevelGaugeName
+                && (long)m.Value == 1
+                && (string?)m.Tags[ProgressiveDeliveryTagNames.Track] == Track);
     }
 
     [Test]

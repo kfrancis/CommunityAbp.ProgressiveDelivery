@@ -82,10 +82,8 @@ public sealed record FeatureSubject
 
         var trimmed = id.Trim();
         return Guid.TryParseExact(trimmed, "D", out var guid)
-            || Guid.TryParseExact(trimmed, "B", out guid)
-            || Guid.TryParseExact(trimmed, "P", out guid)
-            ? guid.ToString("D")
-            : trimmed;
+        || Guid.TryParseExact(trimmed, "B", out guid)
+        || Guid.TryParseExact(trimmed, "P", out guid) ? guid.ToString("D") : trimmed;
     }
 
     private static readonly string[] WellKnownTypes =

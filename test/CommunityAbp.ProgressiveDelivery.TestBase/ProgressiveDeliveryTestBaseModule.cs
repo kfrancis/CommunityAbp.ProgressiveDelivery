@@ -10,11 +10,7 @@ using Volo.Abp.Threading;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(AbpAutofacModule),
-    typeof(AbpTestBaseModule),
-    typeof(AbpAuthorizationModule),
-    typeof(ProgressiveDeliveryDomainModule))]
+[DependsOn(typeof(AbpAutofacModule), typeof(AbpTestBaseModule), typeof(AbpAuthorizationModule), typeof(ProgressiveDeliveryDomainModule))]
 public class ProgressiveDeliveryTestBaseModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

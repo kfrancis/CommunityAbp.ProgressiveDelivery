@@ -11,4 +11,9 @@
     <ProjectReference Include="..\CommunityAbp.ProgressiveDelivery.Sample.Web\CommunityAbp.ProgressiveDelivery.Sample.Web.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Pin transitive MessagePack dependency (via StreamJsonRpc) to a patched version (GHSA-qhrr-8q5h-9q3h). -->
+    <PackageReference Include="MessagePack" />
+  </ItemGroup>
+
 </Project>

@@ -29,17 +29,7 @@ namespace CommunityAbp.ProgressiveDelivery.Sample.Web;
 /// authentication handler signs everyone in as a sample user; a cookie switches between the
 /// "ops" (all permissions) and "support" (view-only) roles to exercise permission gating.
 /// </summary>
-[DependsOn(
-    typeof(AbpAutofacModule),
-    typeof(AbpAspNetCoreMvcUiBasicThemeModule),
-    typeof(AbpEntityFrameworkCoreSqliteModule),
-    typeof(AbpSwashbuckleModule),
-    typeof(ProgressiveDeliveryApplicationModule),
-    typeof(ProgressiveDeliveryEntityFrameworkCoreModule),
-    typeof(ProgressiveDeliveryHttpApiModule),
-    typeof(ProgressiveDeliveryWebModule),
-    typeof(ProgressiveDeliveryAspNetCoreModule),
-    typeof(ProgressiveDeliveryOpenTelemetryModule))]
+[DependsOn(typeof(AbpAutofacModule), typeof(AbpAspNetCoreMvcUiBasicThemeModule), typeof(AbpEntityFrameworkCoreSqliteModule), typeof(AbpSwashbuckleModule), typeof(ProgressiveDeliveryApplicationModule), typeof(ProgressiveDeliveryEntityFrameworkCoreModule), typeof(ProgressiveDeliveryHttpApiModule), typeof(ProgressiveDeliveryWebModule), typeof(ProgressiveDeliveryAspNetCoreModule), typeof(ProgressiveDeliveryOpenTelemetryModule))]
 public class SampleWebModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

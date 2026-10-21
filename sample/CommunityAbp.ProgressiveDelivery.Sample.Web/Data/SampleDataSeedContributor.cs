@@ -88,6 +88,5 @@ public class SampleDataSeedContributor : IDataSeedContributor, ITransientDepende
         await _assignmentManager.AssignAsync(search, support, 2, FeatureTransitionType.AutomaticDemotion, "Level 3 failed with TimeoutException");
         await _assignmentManager.AssignAsync(slots, FeatureSubject.Tenant(new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")), 0, FeatureTransitionType.EmergencyOverride, "Incident INC-2288 — slot engine returning empty availability.");
         await _assignmentManager.AssignAsync(ocr, ops, 2, FeatureTransitionType.ManualOverride, "Evaluating handwriting model");
-
     }
 }

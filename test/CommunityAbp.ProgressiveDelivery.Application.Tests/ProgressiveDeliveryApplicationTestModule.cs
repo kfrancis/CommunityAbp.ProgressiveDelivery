@@ -8,9 +8,7 @@ using Volo.Abp.Users;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryApplicationModule),
-    typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
+[DependsOn(typeof(ProgressiveDeliveryApplicationModule), typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
 public class ProgressiveDeliveryApplicationTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

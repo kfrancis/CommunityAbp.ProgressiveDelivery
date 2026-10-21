@@ -79,10 +79,11 @@ public class ProgressiveDeliveryDataSeedContributor_Tests : ProgressiveDeliveryD
         var names = new List<string>();
         using (CaptureTrackChanges(names))
         {
-            await SeedAsync(o => o.Tracks.Add("Seed.Track", "Renamed", "Seed description v2")
-                .WithLevel(0, "Original")
-                .WithLevel(1, "Improved v2", "Support 1 v2", FallbackPolicy.Idempotent, true)
-                .WithLevel(2, "Improved more"));
+            await SeedAsync(o =>
+                    o.Tracks.Add("Seed.Track", "Renamed", "Seed description v2")
+                        .WithLevel(0, "Original")
+                        .WithLevel(1, "Improved v2", "Support 1 v2", FallbackPolicy.Idempotent, true)
+                        .WithLevel(2, "Improved more"));
         }
 
         var track = await GetTrackAsync("Seed.Track");

@@ -11,8 +11,7 @@ namespace CommunityAbp.ProgressiveDelivery;
 /// <summary>
 /// Builds a fresh ABP application (and in-memory database) per test instance. TUnit creates one instance per test.
 /// </summary>
-public abstract class ProgressiveDeliveryTestBase<TStartupModule> : AbpIntegratedTest<TStartupModule>
-    where TStartupModule : IAbpModule
+public abstract class ProgressiveDeliveryTestBase<TStartupModule> : AbpIntegratedTest<TStartupModule> where TStartupModule : IAbpModule
 {
     protected override void SetAbpApplicationCreationOptions(AbpApplicationCreationOptions options)
     {

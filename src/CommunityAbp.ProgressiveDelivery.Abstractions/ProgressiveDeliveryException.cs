@@ -9,13 +9,11 @@ public class ProgressiveDeliveryException : Exception
     {
     }
 
-    public ProgressiveDeliveryException(string message)
-        : base(message)
+    public ProgressiveDeliveryException(string message) : base(message)
     {
     }
 
-    public ProgressiveDeliveryException(string message, Exception? innerException)
-        : base(message, innerException)
+    public ProgressiveDeliveryException(string message, Exception? innerException) : base(message, innerException)
     {
     }
 }
@@ -27,8 +25,7 @@ public class FeatureTrackNotFoundException : ProgressiveDeliveryException
 {
     public string TrackName { get; }
 
-    public FeatureTrackNotFoundException(string trackName)
-        : base($"Feature track '{trackName}' was not found.")
+    public FeatureTrackNotFoundException(string trackName) : base($"Feature track '{trackName}' was not found.")
     {
         TrackName = trackName;
     }
@@ -45,8 +42,7 @@ public class ProgressiveRouteNotFoundException : ProgressiveDeliveryException
 
     public IReadOnlyList<int> AvailableRouteLevels { get; }
 
-    public ProgressiveRouteNotFoundException(string trackName, int effectiveLevel, IReadOnlyList<int> availableRouteLevels)
-        : base($"No route is defined at or below effective level {effectiveLevel} for track '{trackName}'. Available route levels: [{string.Join(", ", availableRouteLevels)}].")
+    public ProgressiveRouteNotFoundException(string trackName, int effectiveLevel, IReadOnlyList<int> availableRouteLevels) : base($"No route is defined at or below effective level {effectiveLevel} for track '{trackName}'. Available route levels: [{string.Join(", ", availableRouteLevels)}].")
     {
         TrackName = trackName;
         EffectiveLevel = effectiveLevel;

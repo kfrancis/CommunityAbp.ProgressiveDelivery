@@ -51,17 +51,14 @@ public class FeatureTrackDefinitionCache : IFeatureTrackDefinitionCache, ITransi
             async () =>
             {
                 var track = await _trackRepository.FindByNameAsync(trackName, includeDetails: true, cancellationToken);
-                loaded = track is null
-                    ? FeatureTrackDefinitionCacheItem.Missing(trackName)
-                    : FeatureTrackDefinitionCacheItem.FromEntity(track);
+                loaded = track is null ? FeatureTrackDefinitionCacheItem.Missing(trackName) : FeatureTrackDefinitionCacheItem.FromEntity(track);
                 return loaded;
             },
-            () => new DistributedCacheEntryOptions
-            {
-                AbsoluteExpirationRelativeToNow = loaded is { Exists: false }
-                    ? _options.MissingTrackCacheDuration
-                    : _options.TrackDefinitionCacheDuration
-            },
+            () =>
+                new DistributedCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow = loaded is { Exists: false } ? _options.MissingTrackCacheDuration : _options.TrackDefinitionCacheDuration
+                },
             token: cancellationToken);
 
         return item is { Exists: true } ? item : null;

@@ -13,8 +13,7 @@ namespace CommunityAbp.ProgressiveDelivery.Sample.Web.Auth;
 public sealed class DevAuthenticationHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,
-    UrlEncoder encoder)
-    : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
+    UrlEncoder encoder) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
     public const string SchemeName = "SampleDev";
     public const string RoleCookie = "pd-role";

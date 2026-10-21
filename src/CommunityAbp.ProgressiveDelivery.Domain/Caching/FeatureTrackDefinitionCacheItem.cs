@@ -47,24 +47,26 @@ public class FeatureTrackDefinitionCacheItem
             IsEnabled = track.IsEnabled,
             Levels = track.Levels
                 .OrderBy(l => l.Level)
-                .Select(l => new FeatureLevelCacheItem
-                {
-                    Level = l.Level,
-                    Description = l.Description,
-                    SupportDescription = l.SupportDescription,
-                    IsPerformanceSensitive = l.IsPerformanceSensitive,
-                    FallbackPolicy = l.FallbackPolicy
-                })
+                .Select(l =>
+                        new FeatureLevelCacheItem
+                        {
+                            Level = l.Level,
+                            Description = l.Description,
+                            SupportDescription = l.SupportDescription,
+                            IsPerformanceSensitive = l.IsPerformanceSensitive,
+                            FallbackPolicy = l.FallbackPolicy
+                        })
                 .ToList(),
             Rollouts = track.Rollouts
                 .OrderBy(r => r.TargetLevel)
-                .Select(r => new FeatureRolloutCacheItem
-                {
-                    TargetLevel = r.TargetLevel,
-                    PercentageBasisPoints = r.PercentageBasisPoints,
-                    Status = r.Status,
-                    AllowSkippingIntermediateLevels = r.AllowSkippingIntermediateLevels
-                })
+                .Select(r =>
+                        new FeatureRolloutCacheItem
+                        {
+                            TargetLevel = r.TargetLevel,
+                            PercentageBasisPoints = r.PercentageBasisPoints,
+                            Status = r.Status,
+                            AllowSkippingIntermediateLevels = r.AllowSkippingIntermediateLevels
+                        })
                 .ToList()
         };
     }

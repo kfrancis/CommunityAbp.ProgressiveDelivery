@@ -33,7 +33,7 @@ public class FeatureTrackManager : DomainService
     public virtual async Task<FeatureTrack> GetByNameAsync(string name, CancellationToken cancellationToken = default)
     {
         return await _trackRepository.FindByNameAsync(name, includeDetails: true, cancellationToken)
-            ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.TrackNotFound).WithData("Name", name);
+        ?? throw new BusinessException(ProgressiveDeliveryErrorCodes.TrackNotFound).WithData("Name", name);
     }
 
     /// <summary>Creates a track with a level 0 ("original implementation").</summary>

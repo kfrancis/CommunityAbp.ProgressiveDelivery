@@ -55,22 +55,24 @@ public class CodeDefinedTrack_Tests : ProgressiveDeliveryApplicationTestBase
     {
         var track = await Tracks.GetByNameAsync(ProgressiveDeliveryTestData.CodeDefinedTrack);
 
-        var ex1 = await Should.ThrowAsync<BusinessException>(() => Tracks.UpdateAsync(track.Id, new UpdateFeatureTrackDto
-        {
-            DisplayName = "Changed",
-            Description = track.Description,
-            IsEnabled = track.IsEnabled,
-            ConcurrencyStamp = track.ConcurrencyStamp
-        }));
+        var ex1 = await Should.ThrowAsync<BusinessException>(() =>
+                Tracks.UpdateAsync(track.Id, new UpdateFeatureTrackDto
+                {
+                    DisplayName = "Changed",
+                    Description = track.Description,
+                    IsEnabled = track.IsEnabled,
+                    ConcurrencyStamp = track.ConcurrencyStamp
+                }));
         ex1.Code.ShouldBe(ProgressiveDeliveryErrorCodes.TrackDefinedInCode);
 
-        var ex2 = await Should.ThrowAsync<BusinessException>(() => Tracks.UpdateAsync(track.Id, new UpdateFeatureTrackDto
-        {
-            DisplayName = track.DisplayName,
-            Description = "Changed description",
-            IsEnabled = track.IsEnabled,
-            ConcurrencyStamp = track.ConcurrencyStamp
-        }));
+        var ex2 = await Should.ThrowAsync<BusinessException>(() =>
+                Tracks.UpdateAsync(track.Id, new UpdateFeatureTrackDto
+                {
+                    DisplayName = track.DisplayName,
+                    Description = "Changed description",
+                    IsEnabled = track.IsEnabled,
+                    ConcurrencyStamp = track.ConcurrencyStamp
+                }));
         ex2.Code.ShouldBe(ProgressiveDeliveryErrorCodes.TrackDefinedInCode);
     }
 

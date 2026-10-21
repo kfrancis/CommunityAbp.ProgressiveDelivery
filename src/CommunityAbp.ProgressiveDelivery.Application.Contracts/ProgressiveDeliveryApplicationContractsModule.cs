@@ -4,10 +4,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryDomainSharedModule),
-    typeof(AbpDddApplicationContractsModule),
-    typeof(AbpAuthorizationAbstractionsModule))]
+[DependsOn(typeof(ProgressiveDeliveryDomainSharedModule), typeof(AbpDddApplicationContractsModule), typeof(AbpAuthorizationAbstractionsModule))]
 public class ProgressiveDeliveryApplicationContractsModule : AbpModule
 {
 }

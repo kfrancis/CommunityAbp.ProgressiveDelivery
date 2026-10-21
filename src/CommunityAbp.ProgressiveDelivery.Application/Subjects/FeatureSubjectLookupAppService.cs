@@ -46,14 +46,15 @@ public class FeatureSubjectLookupAppService : ProgressiveDeliveryAppServiceBase,
         using (CurrentTenant.Change(tenantId))
         {
             var results = await _lookupManager.SearchAsync(subjectType, input.Filter, input.MaxResultCount);
-            return new ListResultDto<FeatureSubjectLookupDto>(results.Select(r => new FeatureSubjectLookupDto
-            {
-                SubjectType = subjectType,
-                SubjectId = r.SubjectId,
-                DisplayName = r.DisplayName,
-                Detail = r.Detail,
-                HasAssignments = r.HasAssignments
-            }).ToList());
+            return new ListResultDto<FeatureSubjectLookupDto>(results.Select(r =>
+                        new FeatureSubjectLookupDto
+                        {
+                            SubjectType = subjectType,
+                            SubjectId = r.SubjectId,
+                            DisplayName = r.DisplayName,
+                            Detail = r.Detail,
+                            HasAssignments = r.HasAssignments
+                        }).ToList());
         }
     }
 
@@ -64,9 +65,7 @@ public class FeatureSubjectLookupAppService : ProgressiveDeliveryAppServiceBase,
         var subject = ToSubject(input);
         var found = await _lookupManager.FindManyAsync([subject]);
 
-        return found.TryGetValue(subject, out var item)
-            ? new FeatureSubjectLookupDto { SubjectType = subject.Type, SubjectId = subject.Id, DisplayName = item.DisplayName, Detail = item.Detail }
-            : null;
+        return found.TryGetValue(subject, out var item) ? new FeatureSubjectLookupDto { SubjectType = subject.Type, SubjectId = subject.Id, DisplayName = item.DisplayName, Detail = item.Detail } : null;
     }
 
     protected virtual async Task CheckLookupPermissionAsync()

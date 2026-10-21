@@ -33,8 +33,7 @@ public class FeatureRollout : Entity<Guid>
     {
     }
 
-    internal FeatureRollout(Guid id, Guid featureTrackId, int targetLevel, int percentageBasisPoints, bool allowSkippingIntermediateLevels)
-        : base(id)
+    internal FeatureRollout(Guid id, Guid featureTrackId, int targetLevel, int percentageBasisPoints, bool allowSkippingIntermediateLevels) : base(id)
     {
         FeatureTrackId = featureTrackId;
         TargetLevel = Check.Range(targetLevel, nameof(targetLevel), 1);

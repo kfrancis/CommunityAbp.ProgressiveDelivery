@@ -164,12 +164,13 @@ public class FeatureSubjectLookupAppService_Tests : ProgressiveDeliveryApplicati
         transitions.ShouldAllBe(t => t.SubjectDisplayName == "alice");
     }
 
-    private Task Override(string subjectType, string subjectId) => Assignments.OverrideAsync(new OverrideFeatureAssignmentDto
-    {
-        TrackName = Track,
-        SubjectType = subjectType,
-        SubjectId = subjectId,
-        Level = 2,
-        Reason = "test"
-    });
+    private Task Override(string subjectType, string subjectId) =>
+        Assignments.OverrideAsync(new OverrideFeatureAssignmentDto
+        {
+            TrackName = Track,
+            SubjectType = subjectType,
+            SubjectId = subjectId,
+            Level = 2,
+            Reason = "test"
+        });
 }

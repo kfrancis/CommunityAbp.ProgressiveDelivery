@@ -8,12 +8,7 @@ using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery;
 
-[DependsOn(
-    typeof(AbpAspNetCoreTestBaseModule),
-    typeof(ProgressiveDeliveryAspNetCoreModule),
-    typeof(ProgressiveDeliveryHttpApiModule),
-    typeof(ProgressiveDeliveryApplicationModule),
-    typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
+[DependsOn(typeof(AbpAspNetCoreTestBaseModule), typeof(ProgressiveDeliveryAspNetCoreModule), typeof(ProgressiveDeliveryHttpApiModule), typeof(ProgressiveDeliveryApplicationModule), typeof(ProgressiveDeliveryEntityFrameworkCoreTestModule))]
 public class ProgressiveDeliveryAspNetCoreTestModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)

@@ -11,8 +11,7 @@ namespace CommunityAbp.ProgressiveDelivery.EntityFrameworkCore.Repositories;
 
 public class EfCoreFeatureAssignmentRepository : EfCoreRepository<IProgressiveDeliveryDbContext, FeatureAssignment, Guid>, IFeatureAssignmentRepository
 {
-    public EfCoreFeatureAssignmentRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider)
-        : base(dbContextProvider)
+    public EfCoreFeatureAssignmentRepository(IDbContextProvider<IProgressiveDeliveryDbContext> dbContextProvider) : base(dbContextProvider)
     {
     }
 

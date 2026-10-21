@@ -84,9 +84,7 @@ public class ProgressiveDeliveryWriteScheduler : IProgressiveDeliveryWriteSchedu
             using var scope = _scopeFactory.CreateScope();
             var provider = scope.ServiceProvider;
 
-            using var activity = parent is { } parentContext
-                ? new Activity("progressive_delivery.persist").SetParentId(parentContext.TraceId, parentContext.SpanId, parentContext.TraceFlags).Start()
-                : null;
+            using var activity = parent is { } parentContext ? new Activity("progressive_delivery.persist").SetParentId(parentContext.TraceId, parentContext.SpanId, parentContext.TraceFlags).Start() : null;
 
             using (principal is null ? null : provider.GetRequiredService<ICurrentPrincipalAccessor>().Change(principal))
             using (correlationId is null ? null : provider.GetRequiredService<ICorrelationIdProvider>().Change(correlationId))

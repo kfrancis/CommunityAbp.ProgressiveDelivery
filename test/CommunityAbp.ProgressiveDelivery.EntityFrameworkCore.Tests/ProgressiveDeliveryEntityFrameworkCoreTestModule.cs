@@ -11,10 +11,7 @@ using Volo.Abp.Uow;
 
 namespace CommunityAbp.ProgressiveDelivery.EntityFrameworkCore;
 
-[DependsOn(
-    typeof(ProgressiveDeliveryEntityFrameworkCoreModule),
-    typeof(ProgressiveDeliveryTestBaseModule),
-    typeof(AbpEntityFrameworkCoreSqliteModule))]
+[DependsOn(typeof(ProgressiveDeliveryEntityFrameworkCoreModule), typeof(ProgressiveDeliveryTestBaseModule), typeof(AbpEntityFrameworkCoreSqliteModule))]
 public class ProgressiveDeliveryEntityFrameworkCoreTestModule : AbpModule
 {
     private SqliteConnection? _sqliteConnection;

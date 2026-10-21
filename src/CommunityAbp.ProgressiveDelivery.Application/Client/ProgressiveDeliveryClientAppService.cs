@@ -19,9 +19,7 @@ public class ProgressiveDeliveryClientAppService : ProgressiveDeliveryAppService
 
         foreach (var trackName in input.Tracks.Where(t => !string.IsNullOrWhiteSpace(t)).Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            var options = ResolveCapability(input.Capabilities, trackName) is { } max
-                ? new FeatureLevelResolutionOptions { MaxLevel = max, MaxLevelSource = "client-capability" }
-                : null;
+            var options = ResolveCapability(input.Capabilities, trackName) is { } max ? new FeatureLevelResolutionOptions { MaxLevel = max, MaxLevelSource = "client-capability" } : null;
 
             var resolution = await _resolver.ResolveAsync(trackName, options);
             result.Add(new ResolvedFeatureLevelDto
