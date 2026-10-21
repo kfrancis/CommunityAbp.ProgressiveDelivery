@@ -17,8 +17,25 @@ public class Pages_Tests : ProgressiveDeliveryWebTestBase
         html.ShouldContain("TracksTable");
         html.ShouldContain("Feature tracks");
         html.ShouldContain("pd-kpi-value");
+        html.ShouldContain("ExperimentalSubjectsKpi");
         html.ShouldContain("NewTrackButton");
         html.ShouldContain("/Pages/ProgressiveDelivery/Tracks/index.js");
+    }
+
+    [Test]
+    public async Task Tracks_Index_Counts_Experimental_Subjects()
+    {
+        await GetRequiredService<IFeatureAssignmentAppService>().OverrideAsync(new OverrideFeatureAssignmentDto
+        {
+            TrackName = ProgressiveDeliveryTestData.ClaimsTrack,
+            SubjectType = FeatureSubjectTypes.User,
+            SubjectId = UserId,
+            Level = 3
+        });
+
+        var html = await GetPageAsync("/ProgressiveDelivery/Tracks");
+
+        html.ShouldContain("id=\"ExperimentalSubjectsKpi\">1<");
     }
 
     [Test]
@@ -34,6 +51,10 @@ public class Pages_Tests : ProgressiveDeliveryWebTestBase
         html.ShouldContain("Parallel validation");
         html.ShouldContain("pd-policy-SafeRead");
         html.ShouldContain("AssignmentsTable");
+        html.ShouldContain("AssignmentLevelFilter");
+        html.ShouldContain("AssignmentSeenFilter");
+        html.ShouldContain("AssignmentLevelCounts");
+        html.ShouldContain("AssignmentAllTenants");
         html.ShouldContain("HistoryTable");
         html.ShouldContain("DeleteTrackButton");
         html.ShouldContain("EditTrackButton");

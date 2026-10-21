@@ -76,12 +76,14 @@ public static class ProgressiveDeliveryDbContextModelCreatingExtensions
             b.Property(x => x.SubjectId).IsRequired().HasMaxLength(ProgressiveDeliveryConsts.MaxSubjectIdLength);
             b.Property(x => x.AssignedLevel).IsRequired();
             b.Property(x => x.AssignmentReason).HasMaxLength(ProgressiveDeliveryConsts.MaxReasonLength);
+            b.Property(x => x.LastSeenAt);
 
             b.HasOne<FeatureTrack>().WithMany().HasForeignKey(x => x.FeatureTrackId).IsRequired().OnDelete(DeleteBehavior.Cascade);
 
             // The hot-path lookup: subject + track within a tenant. Unique so concurrent writers cannot double-insert.
             b.HasIndex(x => new { x.TenantId, x.FeatureTrackId, x.SubjectType, x.SubjectId }).IsUnique();
             b.HasIndex(x => new { x.TenantId, x.SubjectType, x.SubjectId });
+            b.HasIndex(x => new { x.FeatureTrackId, x.AssignedLevel, x.LastSeenAt });
 
             b.ApplyObjectExtensionMappings();
         });

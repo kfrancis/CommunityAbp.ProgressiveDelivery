@@ -21,6 +21,8 @@ public class FeatureAssignmentCacheItem
 
     public string? Reason { get; set; }
 
+    public DateTime? LastSeenAt { get; set; }
+
     public static readonly FeatureAssignmentCacheItem None = new();
 }
 
@@ -29,6 +31,9 @@ public interface IFeatureAssignmentCache
     Task<FeatureAssignmentCacheItem> GetAsync(Guid featureTrackId, FeatureSubject subject, CancellationToken cancellationToken = default);
 
     Task InvalidateAsync(Guid featureTrackId, FeatureSubject subject, CancellationToken cancellationToken = default);
+
+    /// <summary>Records that the subject was just seen, in the cache only (the database write is scheduled separately).</summary>
+    Task MarkSeenAsync(Guid featureTrackId, FeatureSubject subject, DateTime seenAt, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Keys compare type and id ordinally, exactly like the repository lookup behind them. Upper-casing only the
@@ -75,13 +80,35 @@ public class FeatureAssignmentCache : IFeatureAssignmentCache, ITransientDepende
                     var assignment = await _assignmentRepository.FindAsync(featureTrackId, subject.Type, subject.Id, cancellationToken);
                     return assignment is null
                         ? new FeatureAssignmentCacheItem()
-                        : new FeatureAssignmentCacheItem { Level = assignment.AssignedLevel, Reason = assignment.AssignmentReason };
+                        : new FeatureAssignmentCacheItem { Level = assignment.AssignedLevel, Reason = assignment.AssignmentReason, LastSeenAt = assignment.LastSeenAt };
                 },
                 () => new DistributedCacheEntryOptions
                 {
                     AbsoluteExpirationRelativeToNow = _options.AssignmentCacheDuration
                 },
                 token: cancellationToken) ?? FeatureAssignmentCacheItem.None;
+        }
+    }
+
+    public virtual async Task MarkSeenAsync(Guid featureTrackId, FeatureSubject subject, DateTime seenAt, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(subject);
+
+        using (_currentTenant.Change(subject.TenantId))
+        {
+            var key = IFeatureAssignmentCache.BuildKey(featureTrackId, subject.Type, subject.Id);
+            var item = await _cache.GetAsync(key, token: cancellationToken);
+            if (item is null || item.Level is null)
+            {
+                return;
+            }
+
+            item.LastSeenAt = seenAt;
+            await _cache.SetAsync(
+                key,
+                item,
+                new DistributedCacheEntryOptions { AbsoluteExpirationRelativeToNow = _options.AssignmentCacheDuration },
+                token: cancellationToken);
         }
     }
 

@@ -1,6 +1,7 @@
 @page
 @using CommunityAbp.ProgressiveDelivery.Web.Pages.ProgressiveDelivery.Tracks
 @model DetailModel
+@inject Volo.Abp.MultiTenancy.ICurrentTenant CurrentTenant
 @{
     PageLayout.Content.Title = Model.Track.DisplayName ?? Model.Track.Name;
     PageLayout.Content.BreadCrumb.Add(L["Menu:ProgressiveDelivery"].Value);
@@ -203,6 +204,34 @@
                                 <abp-button id="OverrideButton" text="@L["OverrideAssignment"].Value" icon="user-edit" button-type="Outline_Primary" size="Small" />
                             }
                         </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center mb-3" id="AssignmentFilters">
+                            <label class="small text-muted mb-0" for="AssignmentLevelFilter">@L["LevelFilter"]</label>
+                            <select id="AssignmentLevelFilter" class="form-select form-select-sm" style="width: auto">
+                                <option value="experimental" selected>@L["ExperimentalOnly"]</option>
+                                <option value="">@L["AllLevels"]</option>
+                                @for (var level = 0; level <= Math.Max(track.HighestAvailableLevel, track.OfficialLevel); level++)
+                                {
+                                    <option value="@level">@L["Level"] @level</option>
+                                }
+                            </select>
+                            <label class="small text-muted mb-0" for="AssignmentSeenFilter">@L["SeenWithin"]</label>
+                            <select id="AssignmentSeenFilter" class="form-select form-select-sm" style="width: auto">
+                                <option value="" selected>@L["AnyTime"]</option>
+                                <option value="15">@L["Last15Minutes"]</option>
+                                <option value="60">@L["LastHour"]</option>
+                                <option value="1440">@L["Last24Hours"]</option>
+                                <option value="10080">@L["Last7Days"]</option>
+                            </select>
+                            @if (CurrentTenant.Id is null)
+                            {
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="AssignmentAllTenants" checked />
+                                    <label class="form-check-label small" for="AssignmentAllTenants">@L["AllTenants"]</label>
+                                </div>
+                            }
+                        </div>
+                        <p class="text-muted small mb-2">@L["LevelCountsIntro"]</p>
+                        <div id="AssignmentLevelCounts" class="pd-level-counts mb-3"></div>
                         <abp-table striped-rows="true" id="AssignmentsTable"></abp-table>
                     </abp-tab>
                 }

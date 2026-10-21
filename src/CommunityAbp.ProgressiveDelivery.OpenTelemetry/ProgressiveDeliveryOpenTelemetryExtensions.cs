@@ -8,7 +8,11 @@ namespace CommunityAbp.ProgressiveDelivery.OpenTelemetry;
 
 public static class ProgressiveDeliveryOpenTelemetryExtensions
 {
-    /// <summary>Registers the OpenTelemetry listener. Safe to call without ABP.</summary>
+    /// <summary>
+    /// Registers the OpenTelemetry listener and the state gauges. Safe to call without ABP. Resolve
+    /// <see cref="ProgressiveDeliveryStateMetrics"/> once at startup (the ABP module does this) so the state gauges
+    /// are created before the first collection.
+    /// </summary>
     public static IServiceCollection AddProgressiveDeliveryOpenTelemetry(
         this IServiceCollection services,
         Action<ProgressiveDeliveryOpenTelemetryOptions>? configure = null)
@@ -21,6 +25,7 @@ public static class ProgressiveDeliveryOpenTelemetryExtensions
             services.Configure(configure);
         }
 
+        services.TryAddSingleton<ProgressiveDeliveryStateMetrics>();
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IProgressiveDeliveryTelemetry, OpenTelemetryProgressiveDeliveryTelemetry>());
         return services;
     }

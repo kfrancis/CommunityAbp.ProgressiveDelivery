@@ -43,6 +43,18 @@
             </abp-card-body>
         </abp-card>
     </abp-column>
+    @if (Model.ExperimentalSubjectCount is not null)
+    {
+        <abp-column size-md="_3">
+            <abp-card>
+                <abp-card-body>
+                    <div class="pd-kpi-label">@L["ExperimentalSubjects"]</div>
+                    <div class="pd-kpi-value" id="ExperimentalSubjectsKpi">@Model.ExperimentalSubjectCount</div>
+                    <div class="pd-kpi-meta">@L["KpiExperimentalSubjects"]</div>
+                </abp-card-body>
+            </abp-card>
+        </abp-column>
+    }
 </abp-row>
 
 <abp-card>

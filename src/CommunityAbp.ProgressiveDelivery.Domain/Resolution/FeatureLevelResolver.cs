@@ -8,6 +8,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.DependencyInjection;
+using Volo.Abp.MultiTenancy;
+using Volo.Abp.Timing;
 
 namespace CommunityAbp.ProgressiveDelivery.Resolution;
 
@@ -19,6 +21,7 @@ namespace CommunityAbp.ProgressiveDelivery.Resolution;
 /// <item>sticky subject assignment (cached, tenant-scoped)</item>
 /// <item>deterministic rollout cohorts when no assignment exists</item>
 /// <item>constraints (client capability, tenant restriction, emergency caps) as ceilings</item>
+/// <item>throttled last-seen touch (cache first, deferred set-based write)</item>
 /// </list>
 /// Nothing here queries the database on the hot path once caches are warm.
 /// </summary>
@@ -30,6 +33,7 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
     private readonly IRolloutCohortAllocator _cohortAllocator;
     private readonly IEnumerable<IFeatureLevelConstraintProvider> _constraintProviders;
     private readonly IProgressiveDeliveryWriteScheduler _writeScheduler;
+    private readonly IClock _clock;
     private readonly ProgressiveDeliveryOptions _options;
     private readonly ILogger<FeatureLevelResolver> _logger;
 
@@ -40,6 +44,7 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
         IRolloutCohortAllocator cohortAllocator,
         IEnumerable<IFeatureLevelConstraintProvider> constraintProviders,
         IProgressiveDeliveryWriteScheduler writeScheduler,
+        IClock clock,
         IOptions<ProgressiveDeliveryOptions> options,
         ILogger<FeatureLevelResolver> logger)
     {
@@ -49,6 +54,7 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
         _cohortAllocator = cohortAllocator;
         _constraintProviders = constraintProviders;
         _writeScheduler = writeScheduler;
+        _clock = clock;
         _options = options.Value;
         _logger = logger;
     }
@@ -87,6 +93,16 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
         {
             var cached = await _assignmentCache.GetAsync(definition.Id, subject, cancellationToken);
             assigned = cached.Level;
+
+            if (assigned is not null && options.RecordLastSeen && _options.AssignmentLastSeenInterval is { } interval)
+            {
+                var now = _clock.Now;
+                if (cached.LastSeenAt is null || now - cached.LastSeenAt.Value >= interval)
+                {
+                    await _assignmentCache.MarkSeenAsync(definition.Id, subject, now, cancellationToken);
+                    await ScheduleLastSeenAsync(definition, subject, now, cancellationToken);
+                }
+            }
 
             if (assigned is null && definition.Rollouts.Count > 0)
             {
@@ -232,6 +248,28 @@ public class FeatureLevelResolver : IFeatureLevelResolver, ITransientDependency
                 var track = await provider.GetRequiredService<IFeatureTrackRepository>().GetAsync(trackId, includeDetails: false, ct);
                 await provider.GetRequiredService<FeatureAssignmentManager>().AssignAsync(
                     track, subject, level, FeatureTransitionType.AutomaticPromotion, "Included in rollout cohort", cancellationToken: ct);
+
+                using (provider.GetRequiredService<ICurrentTenant>().Change(subject.TenantId))
+                {
+                    await provider.GetRequiredService<IFeatureAssignmentRepository>().TouchAsync(
+                        trackId, subject.Type, subject.Id, provider.GetRequiredService<IClock>().Now, ct);
+                }
+            },
+            cancellationToken);
+    }
+
+    /// <summary>Persists <c>LastSeenAt</c> through the write scheduler. Set-based, so no cache invalidation follows.</summary>
+    protected virtual Task ScheduleLastSeenAsync(FeatureTrackDefinitionCacheItem definition, FeatureSubject subject, DateTime seenAt, CancellationToken cancellationToken)
+    {
+        var trackId = definition.Id;
+        return _writeScheduler.ScheduleAsync(
+            $"last seen for {subject} on {definition.Name}",
+            async (provider, ct) =>
+            {
+                using (provider.GetRequiredService<ICurrentTenant>().Change(subject.TenantId))
+                {
+                    await provider.GetRequiredService<IFeatureAssignmentRepository>().TouchAsync(trackId, subject.Type, subject.Id, seenAt, ct);
+                }
             },
             cancellationToken);
     }

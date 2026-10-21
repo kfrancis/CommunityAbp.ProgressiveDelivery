@@ -51,3 +51,8 @@
 
 .pd-inspect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
 .pd-inspect-cell .pd-kpi-value { font-family: var(--bs-font-monospace); }
+
+.pd-level-counts { display: flex; flex-wrap: wrap; gap: .75rem; }
+.pd-level-count { min-width: 7.5rem; padding: .6rem .8rem; border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius); cursor: pointer; }
+.pd-level-count:hover, .pd-level-count-active { border-color: var(--bs-primary); }
+.pd-level-count .pd-kpi-value { font-size: 1.4rem; }

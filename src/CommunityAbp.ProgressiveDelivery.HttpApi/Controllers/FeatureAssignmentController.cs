@@ -19,6 +19,9 @@ public class FeatureAssignmentController : ProgressiveDeliveryController, IFeatu
     [HttpGet]
     public Task<PagedResultDto<FeatureAssignmentDto>> GetListAsync(GetFeatureAssignmentsInput input) => _service.GetListAsync(input);
 
+    [HttpGet("level-counts")]
+    public Task<List<FeatureTrackAssignmentCountsDto>> GetLevelCountsAsync(GetFeatureAssignmentLevelCountsInput input) => _service.GetLevelCountsAsync(input);
+
     [HttpPost("override")]
     public Task<FeatureAssignmentDto> OverrideAsync(OverrideFeatureAssignmentDto input) => _service.OverrideAsync(input);
 

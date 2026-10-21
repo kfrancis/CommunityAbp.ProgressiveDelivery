@@ -18,4 +18,7 @@ public sealed record FeatureLevelResolutionOptions
     /// Turn off for read-only inspection paths.
     /// </summary>
     public bool PersistCohortAssignment { get; init; } = true;
+
+    /// <summary>Record the subject as seen on its assignment (throttled). Turn off for read-only inspection paths.</summary>
+    public bool RecordLastSeen { get; init; } = true;
 }

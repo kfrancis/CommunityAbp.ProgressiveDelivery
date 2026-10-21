@@ -25,4 +25,6 @@ public static class ProgressiveDeliveryTagNames
     public const string AttemptedLevels = Prefix + "attempted_levels";
     public const string TransitionType = Prefix + "transition_type";
     public const string ErrorType = Prefix + "error_type";
+    public const string RolloutStatus = Prefix + "rollout_status";
+    public const string TrackEnabled = Prefix + "track_enabled";
 }
