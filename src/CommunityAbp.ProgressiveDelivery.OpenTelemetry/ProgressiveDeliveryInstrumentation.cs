@@ -15,6 +15,12 @@ public static class ProgressiveDeliveryInstrumentation
 
     public const string ExecutionActivityName = "progressive_delivery.execute";
 
+    public const string AssignmentSubjectsGaugeName = "progressive_delivery.assignment.subjects";
+
+    public const string RolloutPercentageGaugeName = "progressive_delivery.rollout.percentage";
+
+    public const string OfficialLevelGaugeName = "progressive_delivery.track.official_level";
+
     public static readonly string Version = typeof(ProgressiveDeliveryInstrumentation).Assembly
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
 

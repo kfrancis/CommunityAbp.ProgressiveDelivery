@@ -1,5 +1,6 @@
 using CommunityAbp.ProgressiveDelivery.Telemetry;
 using Microsoft.Extensions.DependencyInjection;
+using Volo.Abp;
 using Volo.Abp.Modularity;
 
 namespace CommunityAbp.ProgressiveDelivery.OpenTelemetry;
@@ -14,5 +15,11 @@ public class ProgressiveDeliveryOpenTelemetryModule : AbpModule
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
         context.Services.AddProgressiveDeliveryOpenTelemetry();
+    }
+
+    public override void OnApplicationInitialization(ApplicationInitializationContext context)
+    {
+        // Creates the state gauges eagerly; the first snapshot refresh happens on the first collection.
+        context.ServiceProvider.GetRequiredService<ProgressiveDeliveryStateMetrics>();
     }
 }

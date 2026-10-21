@@ -9,4 +9,12 @@ public class ProgressiveDeliveryOpenTelemetryOptions
 
     /// <summary>Record the exception on the activity (<c>Activity.AddException</c>) when a route fails. Default <c>true</c>.</summary>
     public bool RecordExceptions { get; set; } = true;
+
+    /// <summary>
+    /// How often the state gauges (<c>progressive_delivery.assignment.subjects</c>, <c>progressive_delivery.rollout.percentage</c>,
+    /// <c>progressive_delivery.track.official_level</c>) refresh their snapshot from the database. Refresh runs in the
+    /// background after a collection finds the snapshot stale; the first collection after startup reports nothing.
+    /// <c>null</c> disables the gauges. Default 60 seconds.
+    /// </summary>
+    public TimeSpan? StateMetricsRefreshInterval { get; set; } = TimeSpan.FromSeconds(60);
 }
