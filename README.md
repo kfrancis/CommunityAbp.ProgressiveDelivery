@@ -375,6 +375,22 @@ Metrics (meter `CommunityAbp.ProgressiveDelivery`): `progressive_delivery.execut
 `progressive_delivery.execution.count`, `progressive_delivery.execution.errors`, `progressive_delivery.fallback.count`,
 `progressive_delivery.demotion.count`, `progressive_delivery.assignment.count`, `progressive_delivery.transition.count`.
 
+**State gauges.** Three observable gauges report state rather than executions, so you can overlay "how many subjects
+are on each level" and "what percentage is each rollout at" against error rate and p95:
+
+- `progressive_delivery.assignment.subjects`: subjects with a sticky assignment; tags `progressive_delivery.track`,
+  `.level`, `.official_level`, `.experimental`, `.subject_type`.
+- `progressive_delivery.rollout.percentage`: configured rollout percentage (0 to 100); tags `.track`, `.level` (target
+  level), `.rollout_status` (`Active`, `Paused`, `Completed`, `Suspended`).
+- `progressive_delivery.track.official_level`: tags `.track`, `.track_enabled`, `.highest_available_level`.
+
+They are host-wide snapshots across all tenants, never tagged by subject id. A background refresh runs at most once per
+`ProgressiveDeliveryOpenTelemetryOptions.StateMetricsRefreshInterval` (default 60 seconds; `null` disables the gauges),
+triggered by a collection that finds the snapshot stale, so the first collection after startup reports nothing and
+values can lag by up to two collection cycles. They need the Domain module (it provides
+`IProgressiveDeliveryStateSnapshotProvider`); without it the gauges report nothing. Hosts that want a warm first
+collection can call `ProgressiveDeliveryStateMetrics.RefreshAsync()`.
+
 A Sentry (or any other) integration implements the same interface; no Sentry types exist in this repository.
 
 ## Support inspection
@@ -398,7 +414,7 @@ A Sentry (or any other) integration implements the same interface; no Sentry typ
 
 `differences` always contains **every** level in `(OfficialLevel, EffectiveLevel]`, so support sees the complete
 delta even when several experimental levels are stacked. Inspection is read-only (it never persists cohort
-assignments) and requires `ProgressiveDelivery.Assignments.View`. `…/inspection/subject/all` inspects every track.
+assignments or records last-seen) and requires `ProgressiveDelivery.Assignments.View`. `…/inspection/subject/all` inspects every track.
 
 Lightweight clients call `POST api/progressive-delivery/client/resolve` with their supported levels and receive the
 effective level per track for the calling user (authentication only, no permission).
@@ -412,7 +428,7 @@ application contracts, so it works in tiered deployments with `ProgressiveDelive
 | Page | Route | Permission |
 |------|-------|------------|
 | Tracks overview (KPIs, table, create/edit/delete) | `/ProgressiveDelivery/Tracks` | `ProgressiveDelivery.Tracks` (+ `.Manage` to change) |
-| Track detail: level line, levels, rollouts, assignments, history, danger zone | `/ProgressiveDelivery/Tracks/Detail?id=` | per tab: `Levels.Manage`, `Rollouts`, `Assignments.View`, `Telemetry` |
+| Track detail: level line, levels, rollouts, rollout status (per-level subject counts, experimental users by name, last seen), history, danger zone | `/ProgressiveDelivery/Tracks/Detail?id=` | per tab: `Levels.Manage`, `Rollouts`, `Assignments.View`, `Telemetry` |
 | Subject inspection (differences, constraints, override / reset) | `/ProgressiveDelivery/Inspection` | `ProgressiveDelivery.Assignments.View` (+ `.Override`) |
 | Transition history | `/ProgressiveDelivery/Transitions` | `ProgressiveDelivery.Telemetry` |
 
@@ -459,6 +475,28 @@ public class DeviceSubjectLookupProvider : IFeatureSubjectLookupProvider, ITrans
 ```
 
 Providers run inside the subject's tenant (ambient `ICurrentTenant`).
+
+### Monitoring a rollout
+
+The *Assignments* tab on the track detail page answers "who is on the experimental levels, and are they still using
+them?". It shows a count of subjects per level and, by default, only the users assigned above the official level, with
+their names. Filters cover an exact level, *Seen within* (15 minutes to 7 days) and, for host callers only, an
+*All tenants* switch (on by default for the host; tenant callers always see their own tenant).
+
+*Last seen* is `FeatureAssignment.LastSeenAt`: the runtime records the first resolution of an assignment after
+`ProgressiveDeliveryOptions.AssignmentLastSeenInterval` has elapsed (default 15 minutes; `null` turns it off), so it
+is accurate to that interval, not to the request. It is written with a set-based update and never changes the
+assignment's *last change* time or concurrency stamp. Read-only inspection never updates it.
+
+API:
+
+- `GET api/progressive-delivery/assignments?featureTrackId=…&experimentalOnly=true&seenSince=…&includeAllTenants=true`
+  (also `assignedLevel=`); `includeAllTenants` is ignored for tenant callers and `experimentalOnly` requires a track.
+- `GET api/progressive-delivery/assignments/level-counts?featureTrackId=…` returns per-level subject counts
+  (zero levels included), the total and the experimental total; omit the track for every track.
+
+Rollout cohort members are only persisted (and therefore only visible here) when
+`ProgressiveDeliveryOptions.PersistRolloutAssignments` is `true`; hosts that turn it off see nothing in these views.
 
 ## Sample host
 

@@ -36,13 +36,18 @@ Prefix and schema come from `ProgressiveDeliveryDbProperties.DbTablePrefix` (`Pd
 | `PdFeatureTracks`      | unique `Name` |
 | `PdFeatureLevels`      | unique `(FeatureTrackId, Level)`; cascade delete from track |
 | `PdFeatureRollouts`    | unique `(FeatureTrackId, TargetLevel)`; cascade delete from track |
-| `PdFeatureAssignments` | unique `(TenantId, FeatureTrackId, SubjectType, SubjectId)`; `(TenantId, SubjectType, SubjectId)` |
+| `PdFeatureAssignments` | unique `(TenantId, FeatureTrackId, SubjectType, SubjectId)`; `(TenantId, SubjectType, SubjectId)`; `(FeatureTrackId, AssignedLevel, LastSeenAt)` |
 | `PdFeatureTransitions` | `(FeatureTrackId, CreationTime)`, `(TenantId, SubjectType, SubjectId, CreationTime)`, `(TenantId, TrackName, CreationTime)`; no FK to track so history survives deletion |
 
 `PdFeatureTracks.IsDefinedInCode` (`bit`/`bool`, not null, default `false`) marks tracks whose definition comes from
 `ProgressiveDeliveryOptions.Tracks`; **upgrading hosts must add a migration**
 (e.g. `dotnet ef migrations add AddFeatureTrackIsDefinedInCode`); existing rows become admin-managed until the next
 seed adopts the ones still defined in code.
+
+`PdFeatureAssignments.LastSeenAt` (nullable `datetime`) records the throttled last resolution of an assignment;
+**upgrading hosts must add a migration** (e.g. `dotnet ef migrations add AddFeatureAssignmentLastSeenAt`), which also
+creates the `(FeatureTrackId, AssignedLevel, LastSeenAt)` index. It is written with a set-based `UPDATE`, so it never
+bumps `LastModificationTime` or `ConcurrencyStamp`. See [ADR 0009](adr/0009-throttled-last-seen-not-request-telemetry.md).
 
 ### Subject type and id casing
 
