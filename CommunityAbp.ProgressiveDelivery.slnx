@@ -4,6 +4,18 @@
     <Project Path="sample/CommunityAbp.ProgressiveDelivery.Sample.ServiceDefaults/CommunityAbp.ProgressiveDelivery.Sample.ServiceDefaults.csproj" />
     <Project Path="sample/CommunityAbp.ProgressiveDelivery.Sample.Web/CommunityAbp.ProgressiveDelivery.Sample.Web.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="NuGet.Config" />
+    <File Path="README.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/CommunityAbp.ProgressiveDelivery.Abstractions/CommunityAbp.ProgressiveDelivery.Abstractions.csproj" />
     <Project Path="src/CommunityAbp.ProgressiveDelivery.Application.Contracts/CommunityAbp.ProgressiveDelivery.Application.Contracts.csproj" />
