@@ -9,7 +9,7 @@ before starting, honor its STOP conditions, and update your row when done (unles
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
 | 001  | Code-defined tracks are upserted on seed and read-only in the admin API/UI | P1 | L | — | DONE (merged into feat/code-defined-track-upsert 915c139; worktree removed) |
-| 002  | Rollout monitoring: experimental users by name, throttled last-seen, state gauges in OpenTelemetry | P1 | L | — | DONE (approved 2026-10-21 on branch `worktree-agent-aa98f94dd1fc79328`, commits dfb158c..4064a1a; not yet merged) |
+| 002  | Rollout monitoring: experimental users by name, throttled last-seen, state gauges in OpenTelemetry | P1 | L | — | DONE (merged into main at 6910a0c on 2026-10-21; worktree removed) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
