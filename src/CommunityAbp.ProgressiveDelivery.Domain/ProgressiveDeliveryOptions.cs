@@ -31,6 +31,13 @@ public class ProgressiveDeliveryOptions
     public TimeSpan AssignmentCacheDuration { get; set; } = TimeSpan.FromHours(1);
 
     /// <summary>
+    /// Minimum time between two <c>LastSeenAt</c> updates for the same subject and track. The runtime records the
+    /// first resolution after this interval elapses (one set-based write per subject per interval, deferred past the
+    /// caller's unit of work). <c>null</c> turns last-seen tracking off. Default 15 minutes.
+    /// </summary>
+    public TimeSpan? AssignmentLastSeenInterval { get; set; } = TimeSpan.FromMinutes(15);
+
+    /// <summary>
     /// Emergency caps by track name (case-insensitive). A cap applies to every subject and may go below the
     /// official level. Bind from configuration for a config-driven kill switch.
     /// </summary>

@@ -10,7 +10,7 @@ namespace CommunityAbp.ProgressiveDelivery.Inspection;
 [Authorize(ProgressiveDeliveryPermissions.Assignments.View)]
 public class ProgressiveDeliveryInspectionAppService : ProgressiveDeliveryAppServiceBase, IProgressiveDeliveryInspectionAppService
 {
-    private static readonly FeatureLevelResolutionOptions ReadOnlyResolution = new() { PersistCohortAssignment = false };
+    private static readonly FeatureLevelResolutionOptions ReadOnlyResolution = new() { PersistCohortAssignment = false, RecordLastSeen = false };
 
     private readonly IFeatureLevelResolver _resolver;
     private readonly IFeatureTrackRepository _trackRepository;

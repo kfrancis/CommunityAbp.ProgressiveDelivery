@@ -23,6 +23,13 @@ public class FeatureAssignment : AuditedAggregateRoot<Guid>, IMultiTenant
 
     public string? AssignmentReason { get; private set; }
 
+    /// <summary>
+    /// Last time the runtime resolved this assignment for the subject, throttled to
+    /// <c>ProgressiveDeliveryOptions.AssignmentLastSeenInterval</c>. Written with a set-based update, so it never
+    /// changes <see cref="AuditedAggregateRoot{TKey}.LastModificationTime"/> or the concurrency stamp. <c>null</c> until first seen.
+    /// </summary>
+    public DateTime? LastSeenAt { get; private set; }
+
     protected FeatureAssignment()
     {
     }
