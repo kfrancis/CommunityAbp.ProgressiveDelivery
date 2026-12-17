@@ -42,6 +42,7 @@ Code owns the definition of a code-defined track; admins only operate it. There 
 - Definition edits an admin previously made to a code-defined track's display name, description, or level fields
   are no longer possible through the API/UI; those fields must be changed in code and re-seeded. Operational
   actions (official level, enable/disable, rollouts, assignments) remain available for every track.
-- Re-seeding with no drift performs no writes and publishes no change notifications, so routine restarts do not
-  generate cache invalidations or audit noise for unchanged tracks.
+- Re-seeding with no drift performs no database writes and publishes no change notifications, so routine restarts do
+  not generate audit noise for unchanged tracks. It does drop the cached definition of every code-defined track: a
+  shared cache outlives the process, and a restart must not inherit an entry that differs from the database.
 - Tracks created through the admin API/UI are unaffected: they behave exactly as before.

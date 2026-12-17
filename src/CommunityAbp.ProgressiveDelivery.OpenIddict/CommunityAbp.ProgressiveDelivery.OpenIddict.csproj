@@ -11,6 +11,8 @@
 
   <ItemGroup>
     <PackageReference Include="Volo.Abp.OpenIddict.Domain" />
+    <!-- Pin transitive dependency (via Volo.Abp.Identity.Domain) to a patched version (GHSA-47j5-f64q-w7xc, GHSA-fq9x-gv3c-8fxr). -->
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" />
   </ItemGroup>
 
 </Project>

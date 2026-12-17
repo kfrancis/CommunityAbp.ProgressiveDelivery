@@ -149,6 +149,11 @@ public class ProgressiveDeliveryDataSeedContributor : IDataSeedContributor, ITra
         {
             await _trackManager.UpdateAsync(track); // persists once, invalidates the definition cache, publishes FeatureTrackChangedEto
         }
+        else
+        {
+            // A shared cache outlives the process: never let a restart inherit a definition that differs from the store.
+            await _trackManager.InvalidateDefinitionCacheAsync(track);
+        }
 
         if (created && definition.InitialOfficialLevel > 0)
         {

@@ -16,6 +16,9 @@ public abstract class ProgressiveDeliveryTestBase<TStartupModule> : AbpIntegrate
     protected override void SetAbpApplicationCreationOptions(AbpApplicationCreationOptions options)
     {
         options.UseAutofac();
+
+        // One application per test: a file watcher for each exceeds the inotify limit (128 per user) on Linux runners.
+        options.Configuration.ReloadOnChange = false;
     }
 
     protected virtual Task WithUnitOfWorkAsync(Func<Task> func) => WithUnitOfWorkAsync(new AbpUnitOfWorkOptions(), func);

@@ -593,6 +593,13 @@ Support staff with `Assignments.View` can inspect without being able to change r
 The module ships no EF Core migrations, so schema changes need a migration in the host. Breaking or
 behaviour-changing upgrades are listed here.
 
+### Stale track definitions
+
+- **Behaviour:** a cache miss that overlaps a track change can no longer leave the old definition (for example the old
+  official level) cached, and every seed drops the cached definitions of code-defined tracks.
+- **API:** `FeatureTrackDefinitionCache`'s constructor takes an additional
+  `IDistributedCache<FeatureTrackDefinitionCacheStamp, string>`; subclasses must pass it through.
+
 ### Code-defined tracks (`IsDefinedInCode`)
 
 - **Schema:** new non-nullable column `PdFeatureTracks.IsDefinedInCode`. Add a host migration, for example
