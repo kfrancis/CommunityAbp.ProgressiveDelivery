@@ -103,6 +103,17 @@ public class FeatureTrackManager : DomainService
         await NotifyChangedAsync(track, cancellationToken);
     }
 
+    /// <summary>
+    /// Drops the cached definition without changing the track or publishing <see cref="FeatureTrackChangedEto"/>;
+    /// the next resolution reloads it from the store.
+    /// </summary>
+    public virtual Task InvalidateDefinitionCacheAsync(FeatureTrack track, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(track);
+
+        return _definitionCache.InvalidateAsync(track.Name, cancellationToken);
+    }
+
     public virtual async Task DeleteAsync(FeatureTrack track, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(track);

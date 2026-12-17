@@ -76,7 +76,8 @@ The module uses the `ProgressiveDelivery` connection string name and falls back 
 non-contiguous or negative level numbers, or an out-of-range `InitialOfficialLevel`, throw before anything is
 written). A missing track is created; an existing, unmarked track with the same name is adopted
 (`IsDefinedInCode = true`). Re-seeding upserts the definition — display name, description, and level fields — and
-only writes and notifies when something actually changed; missing higher levels are appended; a level present in the
+only writes and notifies when something actually changed (the cached definition is dropped on every seed, so a
+restart never keeps a stale cache entry); missing higher levels are appended; a level present in the
 database but absent from code is kept, with a warning. Operational state (official level, enabled, rollouts,
 assignments) is never changed after creation. Tracks previously defined in code but removed from `options.Tracks`
 are retired (`IsDefinedInCode = false`, with a warning), never deleted; an empty `options.Tracks` retires nothing.

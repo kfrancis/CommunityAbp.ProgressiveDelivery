@@ -79,6 +79,16 @@ public class FeatureTrackDefinitionCacheItem
     }
 }
 
+/// <summary>
+/// Changes on every invalidation of a track, so a cache miss can tell that the row it loaded may already be outdated.
+/// </summary>
+[CacheName("PdTrackStamp")]
+[IgnoreMultiTenancy]
+public class FeatureTrackDefinitionCacheStamp
+{
+    public Guid Value { get; set; }
+}
+
 public class FeatureLevelCacheItem
 {
     public int Level { get; set; }
