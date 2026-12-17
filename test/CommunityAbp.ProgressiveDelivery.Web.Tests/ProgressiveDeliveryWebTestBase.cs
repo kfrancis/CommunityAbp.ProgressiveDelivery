@@ -23,7 +23,10 @@ public abstract class ProgressiveDeliveryWebTestBase
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
             ApplicationName = typeof(ProgressiveDeliveryWebTestModule).Assembly.GetName().Name,
-            EnvironmentName = Environments.Production
+            EnvironmentName = Environments.Production,
+
+            // One host per test: a file watcher for each counts towards the inotify limit (128 per user) on Linux runners.
+            Args = ["--hostBuilder:reloadConfigOnChange=false"]
         });
 
         builder.WebHost.UseTestServer();
